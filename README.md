@@ -67,3 +67,7 @@ In mid-January, read Pub 4491-X for late changes.
 ## Try it on your computer
 
 Open `index.html` in a browser. No server is needed. To run the check yourself, install Node and use `node tools/check.js`.
+
+## Look and branding
+
+Colors, type, and layout follow the UWGB design system. They are set at the top of `assets/hub.css`. `assets/uwgb-logo.png` is official artwork: do not recolor, crop, or redraw it.

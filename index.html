@@ -16,11 +16,10 @@
 <meta property="og:description" content="Volunteer guide for UWGB VITA: onboarding, scheduling, in-person and online tax preparation, and self-filing workshops.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UWGB VITA Hub">
-<meta name="theme-color" content="#14261f">
+<meta name="theme-color" content="#0f5640">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/hub.css">
 </head>
@@ -31,41 +30,36 @@
 
 <main id="main" tabindex="-1">
 <div class="page-head home-head"><div>
-  <span class="copy"></span><span class="copy"></span><span class="copy"></span>
-  <div class="form-sheet">
-    <div class="form-title">
-      <h1>What are you doing today?</h1>
-      <p>Check one. Each page shows the steps, who does them, and the IRS rule behind them.</p>
-    </div>
-    <div class="form-body">
-      <ul class="doors">
-        <li><a class="door" href="operations/in-person.html"><strong>In-person shift</strong><span>Eight stations, from opening the site to closing it</span></a></li>
-        <li><a class="door online" href="operations/online.html"><strong>Online shift</strong><span>Consent, identity checks, and tax prep by Zoom</span></a></li>
-        <li><a class="door start" href="volunteer/index.html"><strong>Getting started</strong><span>From the interest form to your first shift</span></a></li>
-        <li><a class="door shop" href="workshops/1040-facilitator.html"><strong>1040 workshop</strong><span>Coach residents who file their own returns</span></a></li>
-        <li><a class="door shop" href="workshops/1040nr-facilitator.html"><strong>1040-NR workshop</strong><span>Coach international students and scholars</span></a></li>
-      </ul>
-      <nav class="path" aria-label="The path of one return">
-        <strong>The path of one return</strong>
-        <ol>
-          <li><a href="operations/in-person.html#greet">Greet and check ID</a></li>
-          <li><a href="operations/in-person.html#intake">Intake</a></li>
-          <li><a href="operations/in-person.html#prepare">Interview and prepare</a></li>
-          <li><a href="operations/in-person.html#review">Quality review</a></li>
-          <li><a href="operations/in-person.html#sign">Sign</a></li>
-          <li><a href="operations/efile.html">E-file and follow up</a></li>
-        </ol>
-      </nav>
-    </div>
-  </div>
+  <h1>What are you doing today?</h1>
+  <p>Choose one. Each page shows the steps, who does them, and the IRS rule behind them.</p>
 </div></div>
+
+<ul class="doors">
+  <li><a class="door" href="operations/in-person.html"><strong>In-person shift</strong><span>Eight stations, from opening the site to closing it</span></a></li>
+  <li><a class="door online" href="operations/online.html"><strong>Online shift</strong><span>Consent, identity checks, and tax prep by Zoom</span></a></li>
+  <li><a class="door start" href="volunteer/index.html"><strong>Getting started</strong><span>From the interest form to your first shift</span></a></li>
+  <li><a class="door shop" href="workshops/1040-facilitator.html"><strong>1040 workshop</strong><span>Coach residents who file their own returns</span></a></li>
+  <li><a class="door shop" href="workshops/1040nr-facilitator.html"><strong>1040-NR workshop</strong><span>Coach international students and scholars</span></a></li>
+</ul>
+
+<nav class="path" aria-labelledby="path-title">
+<h2 id="path-title">The path of one return</h2>
+<ol>
+  <li><a href="operations/in-person.html#greet">Greet and check ID</a></li>
+  <li><a href="operations/in-person.html#intake">Intake</a></li>
+  <li><a href="operations/in-person.html#prepare">Interview and prepare</a></li>
+  <li><a href="operations/in-person.html#review">Quality review</a></li>
+  <li><a href="operations/in-person.html#sign">Sign</a></li>
+  <li><a href="operations/efile.html">E-file and follow up</a></li>
+</ol>
+</nav>
 
 <div class="frame solo">
 <div class="content">
-<section class="block" id="route">
-  <h2>Not sure this site can prepare a return?</h2>
-  <p>Answer four general questions to find out where the taxpayer should go. Nothing you choose is saved.</p>
-  <p><a class="btn-primary" href="operations/tools.html#router">Open the return finder</a></p>
+<section class="finder" id="route">
+  <div><h2>Not sure this site can prepare a return?</h2>
+  <p>Answer four general questions to find out where the taxpayer should go. Nothing you choose is saved.</p></div>
+  <a class="btn-primary" href="operations/tools.html#router">Open the return finder</a>
 </section>
 <div class="two-col">
   <section class="block" id="announcements-block"><h2>Announcements</h2><ul class="news" id="announcements"></ul></section>
@@ -78,8 +72,10 @@
     </ul>
   </section>
 </div>
+<div class="two-col">
 <section class="block" id="dates"><h2>Next dates</h2><ul class="rows" id="next-dates"></ul><p style="margin-top:14px"><a href="volunteer/schedule.html">See the full schedule</a></p></section>
 <section class="block" id="changes"><h2>What changed on this site</h2><ul class="news" id="changelog"></ul></section>
+</div>
 </div>
 </div>
 </main>
