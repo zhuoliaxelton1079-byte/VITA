@@ -9,11 +9,10 @@
 <meta property="og:description" content="Self-filing guide for international students and scholars: Form 8843, Form 1040-NR, and Wisconsin Form 1NPR for tax year 2026.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UWGB VITA Hub">
-<meta name="theme-color" content="#14261f">
+<meta name="theme-color" content="#0f5640">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/hub.css">
   <link rel="stylesheet" href="../assets/international.css">
@@ -821,7 +820,7 @@
   <div class="section-body">
 
     <!-- What is FICA -->
-    <div class="info-box" style="background:var(--blue-bg);border:1px solid #c5d5f5;border-radius:var(--radius);padding:20px;margin-bottom:24px;">
+    <div class="info-box" style="background:var(--blue-bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:24px;">
       <h3 style="color:var(--primary);font-size:17px;margin-bottom:12px;">What is FICA?</h3>
       <p style="margin-bottom:10px;font-size:15px;"><strong>FICA</strong> (Federal Insurance Contributions Act) consists of two payroll taxes automatically withheld from wages:</p>
       <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;">
@@ -955,7 +954,7 @@
         </div>
         <button type="button" class="btn-primary" onclick="checkFICAExemption()">Check My FICA Status</button>
       </div>
-      <div id="ficaResult" aria-live="polite" style="display:none;margin-top:20px;background:#fff;border:2px solid var(--ink);padding:18px;">
+      <div id="ficaResult" aria-live="polite" style="display:none;margin-top:20px;background:#fff;border:1px solid var(--line);padding:18px;">
         <div id="ficaResultContent"></div>
       </div>
     </div>
@@ -981,8 +980,8 @@
     <div style="border:2px solid var(--primary);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px;">
       <div style="background:var(--primary);color:white;padding:16px 20px;display:flex;align-items:center;gap:12px;">
         <div>
-          <h3 style="font-size:17px;margin:0;">Form 843 — Claim for Refund and Request for Abatement</h3>
-          <p style="font-size:15px;margin:2px 0 0;">IRS Form 843 (Rev. December 2024) | Download: <a href="https://www.irs.gov/pub/irs-pdf/f843.pdf" style="color:#ffe27d;">irs.gov/pub/irs-pdf/f843.pdf</a></p>
+          <h3 style="font-size:17px;margin:0;color:#fff;">Form 843 — Claim for Refund and Request for Abatement</h3>
+          <p style="font-size:15px;margin:2px 0 0;">IRS Form 843 (Rev. December 2024) | Download: <a href="https://www.irs.gov/pub/irs-pdf/f843.pdf" style="color:#fff;">irs.gov/pub/irs-pdf/f843.pdf</a></p>
         </div>
       </div>
       <div style="padding:20px;">
@@ -1081,8 +1080,8 @@
     <div style="border:2px solid var(--accent);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px;">
       <div style="background:var(--accent);color:white;padding:16px 20px;display:flex;align-items:center;gap:12px;">
         <div>
-          <h3 style="font-size:17px;margin:0;">Form 8316 — Information Regarding Request for Refund of Social Security Tax</h3>
-          <p style="font-size:15px;margin:2px 0 0;">Required for F, J, or M visa holders | Download: <a href="https://www.irs.gov/pub/irs-pdf/f8316.pdf" style="color:#ffe27d;">irs.gov/pub/irs-pdf/f8316.pdf</a></p>
+          <h3 style="font-size:17px;margin:0;color:#fff;">Form 8316 — Information Regarding Request for Refund of Social Security Tax</h3>
+          <p style="font-size:15px;margin:2px 0 0;">Required for F, J, or M visa holders | Download: <a href="https://www.irs.gov/pub/irs-pdf/f8316.pdf" style="color:#fff;">irs.gov/pub/irs-pdf/f8316.pdf</a></p>
         </div>
       </div>
       <div style="padding:20px;">
@@ -1177,7 +1176,7 @@
     <!-- Where to Mail -->
     <h3 style="color:var(--primary);font-size:18px;margin:28px 0 12px;border-bottom:2px solid var(--border);padding-bottom:8px;">Where to Mail Your Forms</h3>
     <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px;">
-      <div style="background:var(--blue-bg);border:1px solid #c5d5f5;border-radius:var(--radius);padding:20px;">
+      <div style="background:var(--blue-bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px;">
         <h4 style="color:var(--primary);font-size:15px;margin-bottom:12px;">Mailing Address (Per IRS Publication 519)</h4>
         <div style="font-family:monospace;font-size:15px;background:white;padding:14px;border-radius:0;line-height:1.8;">
           Department of the Treasury<br>
@@ -1230,7 +1229,7 @@
         </div>
       </div>
       <div class="step">
-        <div class="step-num" style="background:var(--yellow);">5</div>
+        <div class="step-num">5</div>
         <div class="step-content">
           <h4>Step 5: Wait for the IRS</h4>
           <p style="font-size:15px;">These claims are handled by mail and can take several months. If you hear nothing, call the IRS at <strong>1-800-829-1040</strong>.</p>
@@ -1247,8 +1246,8 @@
 
     <!-- Wisconsin Note -->
     <div style="background:var(--primary);border-radius:var(--radius);padding:20px;color:white;margin-top:24px;">
-      <h4 style="font-size:15px;margin-bottom:10px;">Wisconsin State Note on FICA</h4>
-      <p style="font-size:15px;opacity:0.9;">Wisconsin does <strong>not</strong> impose its own Social Security or Medicare tax — FICA is a federal-only tax. The FICA exemption and refund process described above applies only to federal taxes. Your Wisconsin Form 1NPR is not affected by FICA withholding errors. However, if you receive a FICA refund in a future year, it is not considered Wisconsin taxable income.</p>
+      <h4 style="font-size:15px;color:#fff;margin-bottom:10px;">Wisconsin State Note on FICA</h4>
+      <p style="font-size:15px;">Wisconsin does <strong>not</strong> impose its own Social Security or Medicare tax — FICA is a federal-only tax. The FICA exemption and refund process described above applies only to federal taxes. Your Wisconsin Form 1NPR is not affected by FICA withholding errors. However, if you receive a FICA refund in a future year, it is not considered Wisconsin taxable income.</p>
     </div>
 
     <!-- FAQ -->

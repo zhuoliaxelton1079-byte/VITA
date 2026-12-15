@@ -65,8 +65,8 @@
         }).join("") + "</div></details>";
     }).join("");
     header.className = "hub-header";
-    header.innerHTML = '<div class="hub-bar"><a class="hub-brand" href="' + url("index.html") + '">UWGB VITA Hub<small>For volunteers, ' + esc(S.season) +
-      '</small></a><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-nav">Menu</button>' +
+    header.innerHTML = '<div class="hub-bar"><a class="hub-brand" href="' + url("index.html") + '"><img src="' + url("assets/uwgb-logo.png") + '" width="214" height="38" alt="University of Wisconsin-Green Bay"><span>VITA Hub<small>For volunteers, ' + esc(S.season) +
+      '</small></span></a><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-nav">Menu</button>' +
       '<nav class="hub-nav" id="hub-nav" aria-label="Main">' + html + "</nav></div>";
     var nav = $("hub-nav"), toggle = header.querySelector(".hub-toggle");
     toggle.addEventListener("click", function () {
@@ -93,9 +93,9 @@
       "<p>This site stores no volunteer or taxpayer information. Checklist marks stay in your own browser.</p></div>" +
       '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + "</a></p><p>" + esc(S.contact.place) + "</p><p>Last reviewed " + esc(S.reviewed) + "</p></div></div>";
   }
-  /* Form title: the tax year, drawn the way IRS forms show it */
-  var title = document.querySelector(".form-title") || document.querySelector(".page-head > div, .hero");
-  if (title && S.taxYear) title.appendChild(el("div", { class: "tax-year" }, "<div aria-hidden=\"true\"><i>" + String(S.taxYear).slice(0, 2) + "</i>" + String(S.taxYear).slice(2) + "</div><small>For " + S.taxYear + " returns</small>"));
+  /* The tax year, at the right of the title band */
+  var title = document.querySelector(".page-head > div, .hero");
+  if (title && S.taxYear) title.appendChild(el("div", { class: "tax-year" }, "<div>" + S.taxYear + "</div><small>Tax year</small>"));
   document.querySelectorAll("[data-reviewed]").forEach(function (n) { n.textContent = S.reviewed; });
 
   /* ----- Figures and links kept in site-data.js ----- */
