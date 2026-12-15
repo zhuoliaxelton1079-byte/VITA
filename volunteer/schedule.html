@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule and sign-up | UWGB VITA Hub</title>
+<meta name="description" content="UWGB VITA shifts, training, workshops, and deadlines.">
+<meta property="og:title" content="Schedule and sign-up | UWGB VITA Hub">
+<meta property="og:description" content="UWGB VITA shifts, training, workshops, and deadlines.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UWGB VITA Hub">
+<meta name="theme-color" content="#14261f">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body class="hub" data-page="volunteer/schedule.html" data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><p class="hub-fallback">This site's menu and tools need JavaScript. Pages: <a href="../volunteer/index.html">Onboarding</a>, <a href="../operations/in-person.html">In-person</a>, <a href="../operations/online.html">Online</a>, <a href="../workshops/index.html">Workshops</a>, <a href="../compliance/index.html">Rules</a>.</p></noscript>
+
+<main id="main" tabindex="-1">
+<div class="page-head"><div>
+  <h1>Schedule and sign-up</h1>
+  <p>Shifts, training, workshops, and deadlines. Choose your role to see what applies to you.</p>
+  <p class="reviewed">Last reviewed <span data-reviewed></span></p>
+</div></div>
+
+<div class="frame solo">
+<div class="content">
+
+<section class="block" id="calendar">
+  <h2>What is coming up</h2>
+<div class="filters">
+<div class="form-group"><label for="f-type">Type</label><select id="f-type"><option value="">All</option><option>Training</option><option>In-person</option><option>Online</option><option>Workshop</option><option>Deadline</option></select></div>
+<div class="form-group"><label for="f-role">Role</label><select id="f-role"><option value="">All</option><option>Greeter</option><option>Preparer</option><option>Reviewer</option><option>Facilitator</option><option>Coordinator</option></select></div>
+</div>
+<p class="muted" id="schedule-count" aria-live="polite"></p>
+<ul class="rows" id="schedule-list"></ul>
+</section>
+<section class="block" id="signup">
+  <h2>How to sign up</h2>
+<ul>
+  <li>Volunteers: <span data-link="shiftSignup"></span></li>
+  <li>Taxpayers: <span data-link="workshopSignup"></span></li>
+  <li>This site never shows volunteer names. Your shift is confirmed by the coordinator.</li>
+  <li>Need to cancel? Email <a href="mailto:vita@uwgb.edu">vita@uwgb.edu</a> as early as you can. The site cannot file returns without a reviewer.</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../assets/js/site-data.js"></script>
+<script src="../assets/js/schedule-data.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
