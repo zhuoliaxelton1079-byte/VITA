@@ -91,6 +91,9 @@
       "<p>This site stores no volunteer or taxpayer information. Checklist marks stay in your own browser.</p></div>" +
       '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + "</a></p><p>" + esc(S.contact.place) + "</p><p>Last reviewed " + esc(S.reviewed) + "</p></div></div>";
   }
+  /* Form title: the tax year, drawn the way IRS forms show it */
+  var title = document.querySelector(".form-title") || document.querySelector(".page-head > div, .hero");
+  if (title) title.appendChild(el("div", { class: "tax-year" }, "<div aria-hidden=\"true\"><i>" + String(S.taxYear).slice(0, 2) + "</i>" + String(S.taxYear).slice(2) + "</div><small>For " + S.taxYear + " returns</small>"));
   document.querySelectorAll("[data-reviewed]").forEach(function (n) { n.textContent = S.reviewed; });
 
   /* ----- Figures and links kept in site-data.js ----- */

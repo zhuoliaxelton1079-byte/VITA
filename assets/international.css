@@ -1,20 +1,70 @@
-/* Small fixes for the 1040-NR participant guide, on top of style.css and hub.css. */
-.guide .hero a { color: var(--gold-light); }
-.guide .section { scroll-margin-top: 84px; }
+/* 1040-NR participant guide, on top of style.css and hub.css. */
+.guide .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; background: var(--paper); color: var(--ink); text-align: left; padding: 0 40px; border-bottom: 3px solid var(--ink); }
+.guide .hero::before, .guide .hero::after { display: none; }
+.guide .hero h1 { grid-column: 1; font-size: clamp(36px, 5.6vw, 64px); line-height: .98; letter-spacing: -.015em; padding-top: 42px; margin: 0; }
+.guide .hero p { grid-column: 1; opacity: 1; margin: 16px 0 0; font-size: 18.5px; }
+.guide .hero a { color: var(--ink); }
+.guide .disclaimer-banner { grid-column: 1; margin: 22px 0 36px; background: #fff; border: 2px solid var(--ink); border-left-width: 12px; border-radius: 0; color: var(--ink); font-size: 16px; }
+.guide .disclaimer-banner strong { text-transform: none; letter-spacing: 0; font-size: 16px; }
+
+.guide .section { border: 2px solid var(--ink); scroll-margin-top: 84px; animation: none; }
+.guide .section-header { background: var(--paper); border-bottom: 2px solid var(--ink); padding: 18px 32px; }
+.guide .section-header h2 { font-size: 30px; line-height: 1.1; letter-spacing: 0; }
+.guide .section-header h2 .section-num { background: var(--ink); border-radius: 0; width: 40px; height: 40px; font: 800 24px/1 var(--font-display); font-stretch: 80%; }
+.guide .section-header p { color: var(--ink); font-size: 16px; }
+.guide h3 { font-size: 23px !important; line-height: 1.2; border-bottom: 0 !important; }
+
 .guide .sidebar { top: 84px; }
-.guide .info-card p, .guide .step-content p, .guide .step-content ul, .guide .section-header p, .guide .alert,
-.guide .resource-card p, .guide .accordion-header, .guide .step-tip, .guide .step-warning, .guide .result-body,
-.guide .tool-desc, .guide .disclaimer-banner, .guide table, .guide .sidebar-nav li a { font-size: 15px; }
-.guide .info-card h4, .guide .resource-card h4, .guide thead th, .guide .sidebar-nav h3, .guide .progress-bar h4,
-.guide .checklist-label, .guide .badge { font-size: 14px; text-transform: none; letter-spacing: 0; }
-.guide .treaty-detail-item .label, .guide .progress-label, .guide .tag { font-size: 13px; letter-spacing: 0; text-transform: none; }
-.guide .sidebar-nav li.divider { height: 1px; background: var(--border); margin: 4px 0; }
-.guide .sidebar-nav li a { white-space: normal; }
-.guide .tab-buttons { flex-wrap: wrap; }
-.guide .tab-btn { font-size: 15px; }
-.guide .tab-btn.active { color: var(--gold-ink); border-bottom-color: var(--gold); }
-.guide .result-warning .result-header { background: var(--gold-ink); }
+.guide .sidebar-nav { border: 2px solid var(--ink); }
+.guide .sidebar-nav h3 { font-size: 18px !important; text-transform: none; letter-spacing: 0; padding: 12px 16px; background: var(--ink); color: #fff; }
+.guide .sidebar-nav ul { padding: 0; }
+.guide .sidebar-nav li a { white-space: normal; font-size: 15.5px; padding: 9px 14px; color: var(--ink); border-left: 0; border-bottom: 1px solid var(--border); }
+.guide .sidebar-nav li a:hover { background: var(--plain); }
+.guide .sidebar-nav li a.active { background: var(--paper); font-weight: 700; }
+.guide .sidebar-nav li.divider { display: none; }
+.guide .progress-bar { border: 2px solid var(--ink); }
+.guide .progress-track, .guide .checklist-progress { border-radius: 0; height: 10px; border: 1.5px solid var(--ink); background: #fff; }
+.guide .progress-fill, .guide .checklist-progress-fill { background: var(--ink); border-radius: 0; }
+
+.guide .info-card p, .guide .step-content p, .guide .step-content ul, .guide .alert, .guide .resource-card p,
+.guide .accordion-header, .guide .step-tip, .guide .step-warning, .guide .result-body, .guide .tool-desc,
+.guide table { font-size: 15.5px; }
+.guide .info-card, .guide .resource-card { background: #fff; border: 1.5px solid var(--ink); }
+.guide .info-card:hover, .guide .resource-card:hover { transform: none; box-shadow: none; }
+.guide .resource-card:hover { background: var(--paper); border-color: var(--ink); }
+.guide .info-card p, .guide .resource-card p { color: var(--ink); }
+.guide .info-card h4, .guide .resource-card h4, .guide .step-content h4, .guide .success-card h4, .guide .warning-card h4 { font-size: 18px !important; text-transform: none !important; letter-spacing: 0 !important; }
+.guide .progress-bar h4, .guide .checklist-label { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.guide .treaty-detail-item .label, .guide .progress-label, .guide .tag { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.guide .tag { border: 1.5px solid currentColor; border-radius: 0; }
+.guide .tag-red { color: var(--accent); }
+.guide .tag-green { color: var(--green); }
+.guide .treaty-detail-item .value { font-size: 26px; font-stretch: 80%; font-weight: 800; }
+.guide .treaty-result, .guide .no-treaty, .guide .result-box { border: 2px solid var(--ink); border-radius: 0; }
+.guide .treaty-result h4, .guide .no-treaty h4, .guide .result-header { font-family: var(--font-display); font-stretch: 80%; font-size: 22px; line-height: 1.2; }
+
+.guide .tab-buttons { flex-wrap: wrap; border-bottom: 2px solid var(--ink); gap: 4px; }
+.guide .tab-btn { font: 600 15.5px var(--font-body); letter-spacing: 0; text-transform: none; padding: 9px 14px; border: 2px solid transparent; border-bottom: 0; margin: 0 0 -2px; color: var(--ink); }
+.guide .tab-btn:hover { background: var(--plain); }
+.guide .tab-btn.active { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: 0 2px 0 #fff; font-weight: 700; }
+.guide .result-nonresident { background: #e6f1f9; }
+.guide .result-warning .result-header { background: #7a5800; }
+.guide .accordion { border: 1.5px solid var(--ink); border-radius: 0; }
+.guide .accordion-header { font-weight: 700; color: var(--ink); }
+.guide .accordion-header:hover { background: var(--paper); }
+.guide .accordion-header.open { background: var(--ink); color: #fff; }
 .guide .accordion-body.open { max-height: none; }
 .guide summary { cursor: pointer; }
-.guide .hub-footer { text-align: left; }
-@media (max-width: 900px) { .guide .page-wrapper { padding: 0 16px; } .guide .main-layout { flex-direction: column; } .guide .content-area { width: 100%; } .guide .section-body, .guide .section-header { padding-left: 18px; padding-right: 18px; } }
+.guide .checklist { padding-left: 0; padding-right: 0; }
+.fica-tool { background: var(--paper); border: 2px solid var(--ink); padding: 24px; margin: 24px 0; color: var(--ink); }
+.fica-tool select { width: 100%; padding: 10px 14px; border: 2px solid var(--ink); font: 16px var(--font-body); background: #fff; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .guide .page-wrapper { padding: 0 16px; }
+  .guide .main-layout { flex-direction: column; }
+  .guide .content-area { width: 100%; }
+  .guide .section-body, .guide .section-header { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 600px) { .guide .hero { grid-template-columns: minmax(0, 1fr); padding: 0 18px; } }
+.guide .treaty-detail-item { border-radius: 0; }
+@media (min-width: 700px) { .guide .card-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }

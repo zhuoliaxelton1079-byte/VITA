@@ -208,7 +208,7 @@ function checkTreaty() {
 
   if (incomeType === '16' && has16) {
     found = true;
-    title = `✅ ${country} has Treaty Benefits for Scholarships (Income Code 16)`;
+    title = `${country} has Treaty Benefits for Scholarships (Income Code 16)`;
     desc = 'Your country has a tax treaty with the U.S. that may exempt scholarship or fellowship income from U.S. taxation.';
     html = `
       <div class="treaty-detail-item"><div class="label">Max Years in U.S.</div><div class="value">${has16[0]}</div></div>
@@ -218,7 +218,7 @@ function checkTreaty() {
     instructions = `<strong>How to Claim:</strong> Report the treaty-exempt scholarship income on Form 1040-NR, Schedule OI, Item L. Enter the treaty article number (${has16[1]}) and the exempt amount. Wisconsin usually follows the treaty too.`;
   } else if (incomeType === '20' && has20) {
     found = true;
-    title = `✅ ${country} has Treaty Benefits for Student Wages (Income Code 20)`;
+    title = `${country} has Treaty Benefits for Student Wages (Income Code 20)`;
     desc = 'Your country has a tax treaty with the U.S. that may exempt student employment wages up to the annual limit.';
     html = `
       <div class="treaty-detail-item"><div class="label">Annual Limit</div><div class="value">${has20[0]}</div></div>
@@ -230,7 +230,7 @@ function checkTreaty() {
   } else if (incomeType === 'both') {
     if (has16 || has20) {
       found = true;
-      title = `✅ ${country} has Treaty Benefits`;
+      title = `${country} has Treaty Benefits`;
       desc = 'Your country has treaty benefits for one or more income types.';
       if (has16) html += `<div class="treaty-detail-item"><div class="label">Scholarship (Code 16) — Max Years</div><div class="value">${has16[0]}</div></div><div class="treaty-detail-item"><div class="label">Scholarship Treaty Article</div><div class="value">${has16[1]}</div></div>`;
       if (has20) html += `<div class="treaty-detail-item"><div class="label">Wages (Code 20) — Annual Limit</div><div class="value">${has20[0]}</div></div><div class="treaty-detail-item"><div class="label">Wages — Max Years</div><div class="value">${has20[1]}</div></div><div class="treaty-detail-item"><div class="label">Wages Treaty Article</div><div class="value">${has20[2]}</div></div>`;
@@ -404,19 +404,19 @@ function checkFICAExemption() {
   let html = '';
 
   if (visa === 'f2_j2') {
-    html = `<div style="color:#ffc2c2;font-size:15px;font-weight:700;margin-bottom:8px;">❌ Not Exempt from FICA</div>
+    html = `<div style="color:#b3172f;font-size:15px;font-weight:700;margin-bottom:8px;">Not Exempt from FICA</div>
     <p style="font-size:15px;">F-2, J-2, and M-2 dependent visa holders are <strong>not exempt</strong> from FICA taxes. Social Security and Medicare taxes apply to your wages.</p>`;
   } else if (visa === 'h1b' || visa === 'other') {
-    html = `<div style="color:#ffc2c2;font-size:15px;font-weight:700;margin-bottom:8px;">❌ Not Exempt from FICA</div>
+    html = `<div style="color:#b3172f;font-size:15px;font-weight:700;margin-bottom:8px;">Not Exempt from FICA</div>
     <p style="font-size:15px;">H-1B, H-4, L-1, O-1, and other work visa holders are <strong>not exempt</strong> from FICA taxes. Social Security and Medicare taxes apply to your wages. However, check if your country has a <strong>Totalization Agreement</strong> with the U.S. that may affect your liability.</p>`;
   } else if (visa === 'j1_scholar') {
     if (!years) { alert('Please select how many years you have been in the U.S.'); return; }
     if (years === '1' || years === '2') {
-      html = `<div style="color:#8ff0b5;font-size:15px;font-weight:700;margin-bottom:8px;">✅ Likely Exempt from FICA</div>
+      html = `<div style="color:#14603f;font-size:15px;font-weight:700;margin-bottom:8px;">Likely Exempt from FICA</div>
       <p style="font-size:15px;">J-1 Research Scholars and Professors are generally exempt from FICA for the first <strong>2 calendar years</strong> in the U.S. You are in year ${years}, so you should be exempt.</p>
       <p style="font-size:15px;margin-top:8px;"><strong>Action:</strong> Provide your employer with a copy of your DS-2019 and visa to confirm your exempt status.</p>`;
     } else {
-      html = `<div style="color:#ffd27a;font-size:15px;font-weight:700;margin-bottom:8px;">⚠️ May No Longer Be Exempt</div>
+      html = `<div style="color:#6b4e00;font-size:15px;font-weight:700;margin-bottom:8px;">May No Longer Be Exempt</div>
       <p style="font-size:15px;">J-1 Research Scholars and Professors are exempt for the first 2 calendar years. You have been in the U.S. for ${years === '6plus' ? '6+' : years} years. You may have become a resident alien under the Substantial Presence Test, making FICA applicable.</p>
       <p style="font-size:15px;margin-top:8px;"><strong>Action:</strong> Use the Residency Test Tool (Section 2) to determine your current tax residency status. Consult a tax professional if needed.</p>`;
     }
@@ -428,20 +428,20 @@ function checkFICAExemption() {
     const yearNum = years === '6plus' ? 6 : parseInt(years);
 
     if (yearNum >= 6) {
-      html = `<div style="color:#ffd27a;font-size:15px;font-weight:700;margin-bottom:8px;">⚠️ Likely No Longer Exempt</div>
+      html = `<div style="color:#6b4e00;font-size:15px;font-weight:700;margin-bottom:8px;">Likely No Longer Exempt</div>
       <p style="font-size:15px;">You are in calendar year 6 or later on an ${visaLabel} visa. You have likely become a <strong>resident alien</strong> for tax purposes under the Substantial Presence Test, which means FICA taxes now apply to your wages.</p>
       <p style="font-size:15px;margin-top:8px;"><strong>Exception:</strong> If you are enrolled at least half-time and employed by your school, you may still qualify for the <strong>student FICA exemption</strong> under IRC §3121(b)(10).</p>`;
     } else if (work === 'unauthorized') {
-      html = `<div style="color:#ffc2c2;font-size:15px;font-weight:700;margin-bottom:8px;">❌ Not Exempt from FICA</div>
+      html = `<div style="color:#b3172f;font-size:15px;font-weight:700;margin-bottom:8px;">Not Exempt from FICA</div>
       <p style="font-size:15px;">The FICA exemption only applies to employment <strong>authorized by USCIS</strong> and consistent with the purpose of your visa. Unauthorized employment is not exempt from FICA (or income tax).</p>`;
     } else {
       const workLabel = work === 'oncampus' ? 'on-campus employment' : work === 'cpt' ? 'CPT off-campus employment' : 'OPT off-campus employment';
-      html = `<div style="color:#8ff0b5;font-size:15px;font-weight:700;margin-bottom:8px;">✅ Likely exempt from FICA</div>
+      html = `<div style="color:#14603f;font-size:15px;font-weight:700;margin-bottom:8px;">Likely exempt from FICA</div>
       <p style="font-size:15px;">Based on your answers, you likely qualify for the FICA exemption:</p>
       <ul style="font-size:15px;padding-left:18px;margin-top:8px;line-height:2;">
-        <li>Visa: <strong>${visaLabel}</strong> ✅</li>
-        <li>Years in U.S.: <strong>${years === '6plus' ? '6+' : years} year(s)</strong> — nonresident alien status ✅</li>
-        <li>Employment: <strong>${workLabel}</strong> — USCIS-authorized ✅</li>
+        <li>Visa: <strong>${visaLabel}</strong> </li>
+        <li>Years in U.S.: <strong>${years === '6plus' ? '6+' : years} year(s)</strong> — nonresident alien status </li>
+        <li>Employment: <strong>${workLabel}</strong> — USCIS-authorized </li>
       </ul>
       <p style="font-size:15px;margin-top:10px;"><strong>Action:</strong> If your employer is withholding FICA taxes, provide them with a copy of your visa, I-20/DS-2019, and a written statement citing IRC §3121(b)(19). If they will not refund the tax, see the Form 843 steps below.</p>`;
     }

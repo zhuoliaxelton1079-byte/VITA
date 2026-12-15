@@ -14,7 +14,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/hub.css">
 </head>
@@ -24,35 +24,37 @@
 <noscript><p class="hub-fallback">This site's menu and tools need JavaScript. Pages: <a href="volunteer/index.html">Onboarding</a>, <a href="operations/in-person.html">In-person</a>, <a href="operations/online.html">Online</a>, <a href="workshops/index.html">Workshops</a>, <a href="compliance/index.html">Rules</a>.</p></noscript>
 
 <div class="page-head home-head"><div>
-  <div>
-    <h1>What are you doing today?</h1>
-    <p>Choose your task. Each page shows the steps, who does them, and the IRS rule behind them.</p>
+  <span class="copy"></span><span class="copy"></span><span class="copy"></span>
+  <div class="form-sheet">
+    <div class="form-title">
+      <h1>What are you doing today?</h1>
+      <p>Check one. Each page shows the steps, who does them, and the IRS rule behind them.</p>
+    </div>
+    <div class="form-body">
+      <ul class="doors">
+        <li><a class="door" href="operations/in-person.html"><strong>In-person shift</strong><span>Eight stations, from opening the site to closing it</span></a></li>
+        <li><a class="door online" href="operations/online.html"><strong>Online shift</strong><span>Consent, identity checks, and tax prep by Zoom</span></a></li>
+        <li><a class="door start" href="volunteer/index.html"><strong>Getting started</strong><span>From the interest form to your first shift</span></a></li>
+        <li><a class="door shop" href="workshops/1040-facilitator.html"><strong>1040 workshop</strong><span>Coach residents who file their own returns</span></a></li>
+        <li><a class="door shop" href="workshops/1040nr-facilitator.html"><strong>1040-NR workshop</strong><span>Coach international students and scholars</span></a></li>
+      </ul>
+      <nav class="path" aria-label="The path of one return">
+        <strong>The path of one return</strong>
+        <ol>
+          <li><a href="operations/in-person.html#greet">Greet and check ID</a></li>
+          <li><a href="operations/in-person.html#intake">Intake</a></li>
+          <li><a href="operations/in-person.html#prepare">Interview and prepare</a></li>
+          <li><a href="operations/in-person.html#review">Quality review</a></li>
+          <li><a href="operations/in-person.html#sign">Sign</a></li>
+          <li><a href="operations/efile.html">E-file and follow up</a></li>
+        </ol>
+      </nav>
+    </div>
   </div>
-  <nav class="path" aria-label="The path of one return">
-    <strong>The path of one return</strong>
-    <ol>
-      <li><a href="operations/in-person.html#greet">Greet and check ID</a></li>
-      <li><a href="operations/in-person.html#intake">Intake</a></li>
-      <li><a href="operations/in-person.html#prepare">Interview and prepare</a></li>
-      <li><a href="operations/in-person.html#review">Quality review</a></li>
-      <li><a href="operations/in-person.html#sign">Sign</a></li>
-      <li><a href="operations/efile.html">E-file and follow up</a></li>
-    </ol>
-  </nav>
 </div></div>
 
 <div class="frame solo">
 <main id="main">
-
-<section class="block" aria-label="Choose a task">
-<ul class="doors">
-  <li><a class="door" href="operations/in-person.html"><strong>In-person shift</strong><span>Eight stations, from opening the site to closing it</span></a></li>
-  <li><a class="door" href="operations/online.html"><strong>Online shift</strong><span>Consent, identity checks, and tax prep by Zoom</span></a></li>
-  <li><a class="door" href="volunteer/index.html"><strong>Getting started</strong><span>From the interest form to your first shift</span></a></li>
-  <li><a class="door" href="workshops/1040-facilitator.html"><strong>1040 workshop</strong><span>Coach residents who file their own returns</span></a></li>
-  <li><a class="door" href="workshops/1040nr-facilitator.html"><strong>1040-NR workshop</strong><span>Coach international students and scholars</span></a></li>
-</ul>
-</section>
 <section class="block" id="route">
   <h2>Not sure this site can prepare a return?</h2>
   <p>Answer four general questions to find out where the taxpayer should go. Nothing you choose is saved.</p>

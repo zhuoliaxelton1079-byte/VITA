@@ -11,7 +11,7 @@
    Dated items disappear from the list the day after they pass.
    ============================================================ */
 window.SCHEDULE = [
-  { title: "Volunteer kickoff and training", type: "Training", date: null, when: "To be announced", where: "To be announced",
+  { title: "Volunteer kickoff and training", type: "Training", date: null, when: "Time to be announced", where: "Place to be announced",
     roles: ["Greeter", "Preparer", "Reviewer", "Facilitator", "Coordinator"], note: "You can start the online courses now.", link: "certification" },
 
   { title: "In-person tax prep: Tuesday and Thursday", type: "In-person", date: null, when: "Last listed as 12 to 4 pm. 2027 hours to be confirmed", where: "Wood Hall 118",
