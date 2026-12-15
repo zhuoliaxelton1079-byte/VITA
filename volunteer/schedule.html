@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule and sign-up | UWGB VITA Hub</title>
+<meta name="description" content="UWGB VITA shifts, training, workshops, and deadlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body class="hub" data-page="volunteer/schedule.html" data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><p class="hub-fallback">This site's menu and tools need JavaScript. Pages: <a href="../volunteer/index.html">Onboarding</a>, <a href="../operations/in-person.html">In-person</a>, <a href="../operations/online.html">Online</a>, <a href="../workshops/index.html">Workshops</a>, <a href="../compliance/index.html">Rules</a>.</p></noscript>
+
+<div class="page-head"><div>
+  <h1>Schedule and sign-up</h1>
+  <p>Shifts, training, workshops, and deadlines. Choose your role to see what applies to you.</p>
+  <p class="reviewed">Last reviewed <span data-reviewed></span></p>
+</div></div>
+
+<div class="frame solo">
+<main id="main">
+
+<section class="block" id="calendar">
+  <h2>What is coming up</h2>
+<div class="filters">
+<div class="form-group"><label for="f-type">Type</label><select id="f-type"><option value="">All</option><option>Training</option><option>In-person</option><option>Online</option><option>Workshop</option><option>Deadline</option></select></div>
+<div class="form-group"><label for="f-role">Role</label><select id="f-role"><option value="">All</option><option>Greeter</option><option>Preparer</option><option>Reviewer</option><option>Facilitator</option><option>Coordinator</option></select></div>
+</div>
+<p class="muted" id="schedule-count" aria-live="polite"></p>
+<ul class="rows" id="schedule-list"></ul>
+</section>
+<section class="block" id="signup">
+  <h2>How to sign up</h2>
+<ul>
+  <li>Volunteers: <span data-link="shiftSignup"></span></li>
+  <li>Taxpayers: <span data-link="workshopSignup"></span></li>
+  <li>This site never shows volunteer names. Your shift is confirmed by the coordinator.</li>
+  <li>Need to cancel? Email <a href="mailto:vita@uwgb.edu">vita@uwgb.edu</a> as early as you can. The site cannot file returns without a reviewer.</li>
+</ul>
+</section>
+</main>
+</div>
+
+<footer id="site-footer"></footer>
+<script src="../assets/js/site-data.js"></script>
+<script src="../assets/js/schedule-data.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

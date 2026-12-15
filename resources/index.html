@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All links and tax figures | UWGB VITA Hub</title>
+<meta name="description" content="Searchable library of IRS, Wisconsin, TaxSlayer, and UWGB resources, with 2026 tax figures and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body class="hub" data-page="resources/index.html" data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><p class="hub-fallback">This site's menu and tools need JavaScript. Pages: <a href="../volunteer/index.html">Onboarding</a>, <a href="../operations/in-person.html">In-person</a>, <a href="../operations/online.html">Online</a>, <a href="../workshops/index.html">Workshops</a>, <a href="../compliance/index.html">Rules</a>.</p></noscript>
+
+<div class="page-head"><div>
+  <h1>All links and tax figures</h1>
+  <p>Search every form, publication, and tool in one place. Tax figures for 2026 are below.</p>
+  <p class="reviewed">Last reviewed <span data-reviewed></span></p>
+</div></div>
+
+<div class="frame">
+<nav id="toc"></nav>
+<main id="main">
+
+<section class="block" id="library">
+  <h2>Find a resource</h2>
+<div class="filters">
+<div class="form-group"><label for="f-search">Search</label><input type="search" id="f-search" placeholder="Try homestead or 13614" autocomplete="off"></div>
+<div class="form-group"><label for="f-topic">Topic</label><select id="f-topic"><option value="">All</option></select></div>
+</div>
+<p class="muted" id="resource-count" aria-live="polite"></p>
+<ul class="rows" id="resource-list"></ul>
+</section>
+<section class="block" id="figures">
+  <h2>2026 tax figures</h2>
+<p><strong>Confirmed</strong> means someone read the figure in the source on the date shown. <strong>Pending</strong> means the 2027 value still needs to be checked.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Figure, Value, Source, Status"><table>
+<thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody id="figure-table">
+
+</tbody></table></div>
+</section>
+</main>
+</div>
+
+<footer id="site-footer"></footer>
+<script src="../assets/js/site-data.js"></script>
+<script src="../assets/js/resources-data.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookup tools and scanning | UWGB VITA Hub</title>
+<meta name="description" content="Return finder, VIN decoder, W-RA uploads, school district lookup, and scanning help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body class="hub" data-page="operations/tools.html" data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><p class="hub-fallback">This site's menu and tools need JavaScript. Pages: <a href="../volunteer/index.html">Onboarding</a>, <a href="../operations/in-person.html">In-person</a>, <a href="../operations/online.html">Online</a>, <a href="../workshops/index.html">Workshops</a>, <a href="../compliance/index.html">Rules</a>.</p></noscript>
+
+<div class="page-head"><div>
+  <h1>Lookup tools and scanning</h1>
+  <p>Find out where a return belongs, then look up the details you need to finish it.</p>
+  <p class="reviewed">Last reviewed <span data-reviewed></span></p>
+</div></div>
+
+<div class="frame">
+<nav id="toc"></nav>
+<main id="main">
+
+<section class="block" id="router">
+  <h2>Where should this return go?</h2>
+<p>Answer four general questions. Do not type any taxpayer information. Nothing is saved.</p>
+<form class="tool-box" id="router-form">
+<fieldset><legend>1. What is the taxpayer's status for 2026?</legend>
+<label class="opt"><input type="radio" name="status" value="resident"><span>U.S. citizen, or resident for tax purposes all year</span></label>
+<label class="opt"><input type="radio" name="status" value="nr"><span>Nonresident for tax purposes, here as an F, J, or M student or scholar</span></label>
+<label class="opt"><input type="radio" name="status" value="unsure"><span>Not sure whether they are a resident for tax purposes</span></label>
+<label class="opt"><input type="radio" name="status" value="other"><span>Other nonresident, or resident for only part of the year</span></label>
+</fieldset>
+<fieldset><legend>2. Is any topic outside VITA scope?</legend>
+<p class="muted">Form 1040 examples: self-employment with a loss, a home office, or expenses over $50,000; digital asset sales; most rental income. Form 1040-NR examples: any self-employment, Form 1095-A, rental income, or stock sales over $10,000.</p>
+<label class="opt"><input type="radio" name="scope" value="no"><span>No</span></label>
+<label class="opt"><input type="radio" name="scope" value="yes"><span>Yes</span></label>
+<label class="opt"><input type="radio" name="scope" value="unsure"><span>Not sure</span></label>
+</fieldset>
+<fieldset><legend>3. Is income within the UWGB limit?</legend>
+<p class="muted">When a volunteer prepares the return: <span data-fig="limitPrep">see the figures table</span>. For self-filing: <span data-fig="limitFsa">see the figures table</span>.</p>
+<label class="opt"><input type="radio" name="income" value="under"><span>Yes</span></label>
+<label class="opt"><input type="radio" name="income" value="over"><span>No</span></label>
+</fieldset>
+<fieldset><legend>4. What does the taxpayer want?</legend>
+<label class="opt"><input type="radio" name="how" value="inperson"><span>A volunteer prepares the return, in person</span></label>
+<label class="opt"><input type="radio" name="how" value="online"><span>A volunteer prepares the return, online</span></label>
+<label class="opt"><input type="radio" name="how" value="self"><span>To file their own return, with help nearby</span></label>
+</fieldset>
+<button class="btn-primary" type="submit">Show where it goes</button>
+<div id="router-answer" tabindex="-1" aria-live="polite"></div>
+</form>
+<p style="margin-top:14px">Full lists: the Scope of Service chart at the front of <a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf">Pub 4012</a>, and <a href="https://www.irs.gov/pub/irs-pdf/p4011.pdf">Pub 4011</a> for Form 1040-NR.</p>
+</section>
+<section class="block" id="lookups">
+  <h2>Lookups</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: You need, Use, Tip"><table>
+<thead><tr><th scope="col">You need</th><th scope="col">Use</th><th scope="col">Tip</th></tr></thead>
+<tbody>
+<tr><th scope="row">Was a vehicle assembled in the U.S.?</th><td><a href="https://vpic.nhtsa.dot.gov/decoder/">VIN decoder</a></td><td>Needed for the car loan interest deduction. The vehicle must also be new, and the VIN goes on the return.</td></tr>
+<tr><th scope="row">School district</th><td><a href="https://www.niche.com/k12/schools-near-you/?center=-87.946495,44.478424">School and county lookup</a></td><td>Wisconsin returns ask for the district number. Find the number in the Form 1 instructions.</td></tr>
+<tr><th scope="row">Is an address on the Oneida Reservation?</th><td><a href="https://browncounty.maps.arcgis.com/apps/PublicInformation/index.html?appid=06882f39a8534687ba9fb1838f6b8ae7">Brown County map</a></td><td>Shows the boundary only. Ask the coordinator about tribal income.</td></tr>
+<tr><th scope="row">Federal rules</th><td><a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf">Pub 4012</a> and <a href="https://www.irs.gov/publications/p17">Pub 17</a></td><td>Start with Pub 4012.</td></tr>
+<tr><th scope="row">Tax figures for 2026</th><td><a href="../resources/index.html#figures">Figures table</a></td><td>Each figure shows its source.</td></tr>
+</tbody></table></div>
+</section>
+<section class="block" id="wra">
+  <h2>Wisconsin W-RA uploads</h2>
+<p>Form W-RA sends supporting documents for an <strong>e-filed</strong> Wisconsin return. Submit it in <a href="https://tap.revenue.wi.gov/mta/_/">My Tax Account</a>. Do not attach it to a paper return.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Credit, Upload"><table>
+<thead><tr><th scope="col">Credit</th><th scope="col">Upload</th></tr></thead>
+<tbody>
+<tr><th scope="row">Homestead credit, renter</th><td>Rent certificate signed by the landlord</td></tr>
+<tr><th scope="row">Homestead credit, owner</th><td>Property tax bill</td></tr>
+<tr><th scope="row">Veterans and surviving spouses property tax credit</th><td>Property tax bill and proof of payment. Add the certification from the Wisconsin Department of Veterans Affairs (WDVA) the first year the credit is claimed</td></tr>
+</tbody></table></div><div class="alert alert-info"><p>A taxpayer who claims the veterans property tax credit cannot also claim the homestead credit or the school property tax credit. Homestead household income must be less than <span data-fig="homestead">see the figures table</span>.</p></div>
+<p>The VITA site keeps no copies. After the upload is confirmed, give the originals back and shred site copies.</p>
+<p>Sources: <a href="https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf">Form 1 instructions</a> and <a href="https://www.revenue.wi.gov/Pages/FAQS/ise-home.aspx">homestead credit questions</a>.</p>
+</section>
+<section class="block" id="scan">
+  <h2>Print and scan</h2>
+<ul>
+  <li><a href="https://support.apple.com/en-us/108963">Scan with an iPhone</a>. For taxpayers sending their own documents.</li>
+  <li><a href="https://scribehow.com/viewer/How_to_Scan_a_File__rQxivmpWREmoacRvXfOgLg">Scan with the Center for Financial Wellness scanner</a>. For volunteers in Wood Hall.</li>
+  <li>Print a return only after it is marked Complete.</li>
+  <li>Stay at the printer or scanner until every page is in your hand.</li>
+  <li>Volunteers: do not scan taxpayer documents with your own phone.</li>
+</ul>
+</section>
+<section class="block" id="taxslayer">
+  <h2>TaxSlayer how-to guides</h2>
+<ul>
+  <li><a href="https://support.taxslayerpro.com/hc/en-us/articles/360059133613-ProWeb-How-Do-I-Access-Scanned-Documents-for-a-Client">Scanned documents</a></li>
+  <li><a href="https://support.taxslayerpro.com/hc/en-us/articles/360059136153-ProWeb-Return-Notes">Return notes</a></li>
+  <li><a href="https://support.taxslayerpro.com/hc/en-us/articles/4404516894106-ProWeb-E-File-Process-Submission-Page">E-file submission page</a></li>
+  <li><a href="mailto:Support@VITA.TaxSlayerPro.com">Email TaxSlayer support</a>. Never include taxpayer information.</li>
+</ul>
+</section>
+</main>
+</div>
+
+<footer id="site-footer"></footer>
+<script src="../assets/js/site-data.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

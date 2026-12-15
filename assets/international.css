@@ -1,0 +1,20 @@
+/* Small fixes for the 1040-NR participant guide, on top of style.css and hub.css. */
+.guide .hero a { color: var(--gold-light); }
+.guide .section { scroll-margin-top: 84px; }
+.guide .sidebar { top: 84px; }
+.guide .info-card p, .guide .step-content p, .guide .step-content ul, .guide .section-header p, .guide .alert,
+.guide .resource-card p, .guide .accordion-header, .guide .step-tip, .guide .step-warning, .guide .result-body,
+.guide .tool-desc, .guide .disclaimer-banner, .guide table, .guide .sidebar-nav li a { font-size: 15px; }
+.guide .info-card h4, .guide .resource-card h4, .guide thead th, .guide .sidebar-nav h3, .guide .progress-bar h4,
+.guide .checklist-label, .guide .badge { font-size: 14px; text-transform: none; letter-spacing: 0; }
+.guide .treaty-detail-item .label, .guide .progress-label, .guide .tag { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.guide .sidebar-nav li.divider { height: 1px; background: var(--border); margin: 4px 0; }
+.guide .sidebar-nav li a { white-space: normal; }
+.guide .tab-buttons { flex-wrap: wrap; }
+.guide .tab-btn { font-size: 15px; }
+.guide .tab-btn.active { color: var(--gold-ink); border-bottom-color: var(--gold); }
+.guide .result-warning .result-header { background: var(--gold-ink); }
+.guide .accordion-body.open { max-height: none; }
+.guide summary { cursor: pointer; }
+.guide .hub-footer { text-align: left; }
+@media (max-width: 900px) { .guide .page-wrapper { padding: 0 16px; } .guide .main-layout { flex-direction: column; } .guide .content-area { width: 100%; } .guide .section-body, .guide .section-header { padding-left: 18px; padding-right: 18px; } }
