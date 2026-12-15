@@ -258,8 +258,15 @@ function checkTreaty() {
 
 // ===== CHECKLIST =====
 const TOTAL_CHECKS = 20;
+const CHECK_KEY = 'vita-hub:' + YEARS[0] + ':nr-guide';
+function restoreChecklist() {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(CHECK_KEY)) || []; } catch (e) { /* storage blocked */ }
+  saved.forEach(id => { const box = byId(id); if (box) box.checked = true; });
+}
 function updateChecklist() {
   const checkboxes = document.querySelectorAll('.checklist input[type=checkbox]');
+  try { localStorage.setItem(CHECK_KEY, JSON.stringify([...checkboxes].filter(c => c.checked).map(c => c.id))); } catch (e) { /* storage blocked */ }
   let checked = 0;
   checkboxes.forEach(cb => {
     const label = cb.nextElementSibling;
@@ -280,10 +287,40 @@ function updateChecklist() {
 // ===== TABS =====
 function switchTab(btn, panelId) {
   const container = btn.closest('.tab-container');
-  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(panelId).classList.add('active');
+  container.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === panelId));
+}
+
+// Tab roles and arrow keys, so the tabs work with a keyboard and a screen reader
+function setupTabs() {
+  document.querySelectorAll('.tab-container').forEach(container => {
+    const tabs = [...container.querySelectorAll('.tab-btn')];
+    container.querySelector('.tab-buttons').setAttribute('role', 'tablist');
+    tabs.forEach((tab, i) => {
+      const panelId = tab.getAttribute('onclick').match(/'([^']+)'/)[1];
+      const panel = byId(panelId);
+      const on = tab.classList.contains('active');
+      tab.id = panelId + '-btn';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panelId);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+  });
 }
 
 // ===== ACCORDION =====
@@ -295,16 +332,16 @@ function toggleAccordion(header) {
   body.classList.toggle('open', !isOpen);
 }
 
-// ===== SMOOTH SCROLL WITH STICKY HEADER OFFSET =====
+// ===== SCROLL OFFSET FOR THE STICKY HEADER =====
 function getHeaderHeight() {
   const header = document.querySelector('.hub-header');
   return header ? header.offsetHeight + 12 : 76;
 }
-function smoothScrollToId(targetId, behavior) {
+function scrollToId(targetId) {
   const target = document.getElementById(targetId);
   if (!target) return;
   const top = target.getBoundingClientRect().top + window.scrollY - getHeaderHeight();
-  window.scrollTo({ top: Math.max(0, top), behavior: behavior || 'smooth' });
+  window.scrollTo(0, Math.max(0, top));
 }
 
 // ===== ACTIVE NAV HIGHLIGHTING =====
@@ -344,30 +381,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  restoreChecklist();
   updateChecklist();
+  setupTabs();
   updateActiveNav();
-
-  // Intercept ALL anchor links and apply smooth scroll with header offset
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href').slice(1);
-      if (!targetId) return;
-      const target = document.getElementById(targetId);
-      if (target) {
-        e.preventDefault();
-        smoothScrollToId(targetId);
-        // Update URL hash without jumping
-        if (history.pushState) {
-          history.pushState(null, null, '#' + targetId);
-        }
-      }
-    });
-  });
 
   // Handle direct URL hash on page load (e.g., opening file://...#fica)
   if (window.location.hash) {
     const targetId = window.location.hash.slice(1);
-    const jump = () => smoothScrollToId(targetId, 'auto');
+    const jump = () => scrollToId(targetId);
     setTimeout(jump, 100);
     window.addEventListener('load', jump);
   }
@@ -396,10 +418,12 @@ function checkFICAExemption() {
   const resultDiv = document.getElementById('ficaResult');
   const resultContent = document.getElementById('ficaResultContent');
 
-  if (!visa) {
-    alert('Please select your visa type.');
-    return;
-  }
+  const ask = text => {
+    resultContent.innerHTML = '<p>' + text + '</p>';
+    resultDiv.style.display = 'block';
+  };
+
+  if (!visa) return ask('Answer question 1 first.');
 
   let html = '';
 
@@ -410,7 +434,7 @@ function checkFICAExemption() {
     html = `<div style="color:#b3172f;font-size:15px;font-weight:700;margin-bottom:8px;">Not Exempt from FICA</div>
     <p style="font-size:15px;">H-1B, H-4, L-1, O-1, and other work visa holders are <strong>not exempt</strong> from FICA taxes. Social Security and Medicare taxes apply to your wages. However, check if your country has a <strong>Totalization Agreement</strong> with the U.S. that may affect your liability.</p>`;
   } else if (visa === 'j1_scholar') {
-    if (!years) { alert('Please select how many years you have been in the U.S.'); return; }
+    if (!years) return ask('Answer question 2. Any part of a calendar year counts as a full year.');
     if (years === '1' || years === '2') {
       html = `<div style="color:#14603f;font-size:15px;font-weight:700;margin-bottom:8px;">Likely Exempt from FICA</div>
       <p style="font-size:15px;">J-1 Research Scholars and Professors are generally exempt from FICA for the first <strong>2 calendar years</strong> in the U.S. You are in year ${years}, so you should be exempt.</p>
@@ -421,8 +445,8 @@ function checkFICAExemption() {
       <p style="font-size:15px;margin-top:8px;"><strong>Action:</strong> Use the Residency Test Tool (Section 2) to determine your current tax residency status. Consult a tax professional if needed.</p>`;
     }
   } else if (visa === 'f1' || visa === 'j1_student' || visa === 'm1') {
-    if (!years) { alert('Please select how many years you have been in the U.S.'); return; }
-    if (!work) { alert('Please select your type of employment.'); return; }
+    if (!years) return ask('Answer question 2. Any part of a calendar year counts as a full year.');
+    if (!work) return ask('Answer question 3.');
 
     const visaLabel = visa === 'f1' ? 'F-1' : visa === 'j1_student' ? 'J-1' : 'M-1';
     const yearNum = years === '6plus' ? 6 : parseInt(years);

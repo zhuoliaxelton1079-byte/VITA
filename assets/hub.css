@@ -7,6 +7,8 @@
      blue   = online        green = onboarding
      pink   = workshops     plain = rules and links
    ============================================================ */
+@font-face { font-family: 'Archivo'; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'Public Sans'; src: url(fonts/public-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
 :root {
   --ink: #14261f;
   --desk: #dde5e0;
@@ -51,6 +53,7 @@ html { scroll-behavior: auto; scroll-padding-top: 84px; }
 .hub a { color: var(--primary-light); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hub a:hover { text-decoration-thickness: 3px; }
 .hub :focus-visible { outline: 3px solid #1268c4; outline-offset: 2px; }
+.hub main:focus { outline: none; }
 .hub ::selection { background: var(--canary); color: var(--ink); }
 .skip-link { position: absolute; left: -9999px; top: 0; background: #fff; padding: 10px 16px; z-index: 2000; }
 .skip-link:focus { left: 8px; top: 8px; }
@@ -100,7 +103,7 @@ html { scroll-behavior: auto; scroll-padding-top: 84px; }
 .hub .toc a.on { background: var(--ink); color: #fff; font-weight: 600; }
 
 /* ----- Parts of the form ----- */
-.block { margin-bottom: 64px; scroll-margin-top: 84px; }
+.block { margin-bottom: 64px; }
 .hub .block > h2 { font-size: 32px; line-height: 1.08; border-top: 3px solid var(--ink); padding-top: 12px; margin-bottom: 18px; text-wrap: balance; }
 .block h3 { font-size: 20px; margin: 26px 0 6px; line-height: 1.25; }
 .block p { max-width: 68ch; margin-bottom: 12px; }
@@ -124,7 +127,7 @@ html { scroll-behavior: auto; scroll-padding-top: 84px; }
 .block .alert p:last-child { margin-bottom: 0; }
 
 /* ----- Routing slip: the step on the left, a tear-off stub on the right ----- */
-.slip { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1.65fr) minmax(230px, 1fr); background: #fff; border: 2px solid var(--ink); margin-bottom: 22px; scroll-margin-top: 84px; }
+.slip { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1.65fr) minmax(230px, 1fr); background: #fff; border: 2px solid var(--ink); margin-bottom: 22px; }
 .slip::before { content: attr(data-step); background: var(--ink); color: #fff; font: 800 34px/1 var(--font-display); font-stretch: 80%; text-align: center; padding-top: 22px; }
 .slip-do { padding: 20px 26px 18px; }
 .block .slip-do h3 { margin: 0 0 10px; font-size: 25px; line-height: 1.1; }
@@ -223,7 +226,7 @@ legend + .opt, p + .opt { border-top-width: 1px; margin-top: 8px; }
 .hub .btn-primary:hover, .hub .btn-secondary:hover { background: var(--paper); color: var(--ink); transform: none; }
 
 /* ----- Checklists ----- */
-.sheet { background: #fff; border: 2px solid var(--ink); margin-bottom: 30px; scroll-margin-top: 84px; }
+.sheet { background: #fff; border: 2px solid var(--ink); margin-bottom: 30px; }
 .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 14px 24px; }
 .hub .sheet-top h2 { font-size: 26px; line-height: 1.1; }
 .sheet > p { padding: 16px 24px 0; margin: 0; }
@@ -237,7 +240,7 @@ legend + .opt, p + .opt { border-top-width: 1px; margin-top: 8px; }
 .block .step-num, .hub .step-num { border-radius: 0; font: 800 19px/1 var(--font-display); font-stretch: 80%; }
 .block .step-content h3 { margin-top: 4px; }
 .block .step-content p { font-size: 16.5px; }
-.anchor { scroll-margin-top: 100px; }
+.anchor { scroll-margin-top: 16px; }
 
 .hub-footer { background: var(--ink); color: #dbe4df; font-size: 15.5px; text-align: left; margin: 0; padding: 0; }
 .hub-footer > div { max-width: 1240px; margin: 0 auto; padding: 36px 28px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }

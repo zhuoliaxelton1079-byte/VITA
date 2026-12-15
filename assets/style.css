@@ -249,14 +249,14 @@ body {
 }
 .sidebar-reveal-btn:hover { background: var(--gold); width: 34px; }
 .sidebar-nav { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
-.sidebar-nav h3 { background: var(--primary); color: white; padding: 14px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; justify-content: space-between; }
+.sidebar-nav h2 { background: var(--primary); color: white; padding: 14px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; justify-content: space-between; }
 .sidebar-nav ul { list-style: none; padding: 8px 0; }
 .sidebar-nav li a { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s; border-left: 3px solid transparent; white-space: nowrap; }
 .sidebar-nav li a:hover, .sidebar-nav li a.active { background: var(--gold-bg); color: var(--primary); border-left-color: var(--gold); }
 .sidebar-nav li a .nav-icon { font-size: 16px; min-width: 20px; }
 .sidebar-nav .divider { height: 1px; background: var(--border); margin: 4px 0; }
 .progress-bar { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; margin-top: 16px; }
-.progress-bar h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 10px; }
+.progress-bar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 10px; }
 .progress-track { background: var(--border); border-radius: 10px; height: 6px; overflow: hidden; }
 .progress-fill { background: linear-gradient(90deg, var(--gold), #e8b84b); height: 100%; border-radius: 10px; transition: width 0.5s; width: 0%; }
 .progress-label { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
@@ -317,7 +317,7 @@ body {
 }
 .info-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
 .info-card .card-icon { font-size: 22px; margin-bottom: 10px; }
-.info-card h4 { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.info-card h3 { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
 .info-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 .warning-card { background: var(--gold-bg); border: 1px solid var(--gold-light); border-radius: var(--radius); padding: 16px; }
 .warning-card .card-icon { font-size: 20px; }

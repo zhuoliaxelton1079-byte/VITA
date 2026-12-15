@@ -7,7 +7,7 @@
 .guide .disclaimer-banner { grid-column: 1; margin: 22px 0 36px; background: #fff; border: 2px solid var(--ink); border-left-width: 12px; border-radius: 0; color: var(--ink); font-size: 16px; }
 .guide .disclaimer-banner strong { text-transform: none; letter-spacing: 0; font-size: 16px; }
 
-.guide .section { border: 2px solid var(--ink); scroll-margin-top: 84px; animation: none; }
+.guide .section { border: 2px solid var(--ink); scroll-margin-top: 0; animation: none; }
 .guide .section-header { background: var(--paper); border-bottom: 2px solid var(--ink); padding: 18px 32px; }
 .guide .section-header h2 { font-size: 30px; line-height: 1.1; letter-spacing: 0; }
 .guide .section-header h2 .section-num { background: var(--ink); border-radius: 0; width: 40px; height: 40px; font: 800 24px/1 var(--font-display); font-stretch: 80%; }
@@ -16,7 +16,7 @@
 
 .guide .sidebar { top: 84px; }
 .guide .sidebar-nav { border: 2px solid var(--ink); }
-.guide .sidebar-nav h3 { font-size: 18px !important; text-transform: none; letter-spacing: 0; padding: 12px 16px; background: var(--ink); color: #fff; }
+.guide .sidebar-nav h2 { font-size: 18px !important; text-transform: none; letter-spacing: 0; padding: 12px 16px; background: var(--ink); color: #fff; }
 .guide .sidebar-nav ul { padding: 0; }
 .guide .sidebar-nav li a { white-space: normal; font-size: 15.5px; padding: 9px 14px; color: var(--ink); border-left: 0; border-bottom: 1px solid var(--border); }
 .guide .sidebar-nav li a:hover { background: var(--plain); }
@@ -33,8 +33,8 @@
 .guide .info-card:hover, .guide .resource-card:hover { transform: none; box-shadow: none; }
 .guide .resource-card:hover { background: var(--paper); border-color: var(--ink); }
 .guide .info-card p, .guide .resource-card p { color: var(--ink); }
-.guide .info-card h4, .guide .resource-card h4, .guide .step-content h4, .guide .success-card h4, .guide .warning-card h4 { font-size: 18px !important; text-transform: none !important; letter-spacing: 0 !important; }
-.guide .progress-bar h4, .guide .checklist-label { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.guide .info-card h3, .guide .resource-card h4, .guide .step-content h4, .guide .success-card h4, .guide .warning-card h4 { font-size: 18px !important; text-transform: none !important; letter-spacing: 0 !important; }
+.guide .progress-bar h3, .guide .checklist-label { font-size: 15px !important; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .guide .treaty-detail-item .label, .guide .progress-label, .guide .tag { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .guide .tag { border: 1.5px solid currentColor; border-radius: 0; }
 .guide .tag-red { color: var(--accent); }
@@ -68,3 +68,18 @@
 @media (max-width: 600px) { .guide .hero { grid-template-columns: minmax(0, 1fr); padding: 0 18px; } }
 .guide .treaty-detail-item { border-radius: 0; }
 @media (min-width: 700px) { .guide .card-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }
+
+/* Hidden things must not be reachable with the Tab key. */
+.guide .accordion-body:not(.open), .guide .sidebar.collapsed, .guide .sidebar-reveal-btn:not(.visible) { visibility: hidden; }
+@media (max-width: 900px) {
+  /* The page menu cannot be hidden here: there is no button to bring it back. */
+  .guide .sidebar.collapsed { height: auto; width: 100%; opacity: 1; visibility: visible; pointer-events: auto; }
+  .guide .sidebar-toggle-btn { display: none; }
+}
+@media print {
+  .guide .hero { display: block; padding: 0; background: none; }
+  .guide .sidebar, .guide .sidebar-reveal-btn, .guide .tab-buttons, .guide .accordion-arrow { display: none !important; }
+  .guide .tab-panel { display: block; }
+  .guide .accordion-body:not(.open) { visibility: visible; max-height: none; padding: 18px 20px; }
+  .guide tr, .guide .info-card { break-inside: avoid; }
+}

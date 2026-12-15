@@ -29,6 +29,12 @@ Git keeps old versions. Deleting something later does not remove it from the his
 
 You can edit a file on GitHub: open it, choose the pencil, make the change, then commit. The site updates in a few minutes.
 
+### The automatic check
+
+After each change, GitHub runs `tools/check.js`. It looks for typing mistakes in the data files, broken links between pages, and links that must not be public, such as Zoom or self-filing links. If it finds one, the change shows a red X, and GitHub usually emails you. Open the X to read the problem in plain words.
+
+The check does not block publishing. It cannot recognize a password, a person's name, or a wrong tax figure, so read your change before you commit.
+
 ## Pages
 
 | Folder | Pages |
@@ -39,6 +45,7 @@ You can edit a file on GitHub: open it, choose the pencil, make the change, then
 | `international/` | 1040-NR participant guide |
 | `compliance/` | Quality Site Requirements and Standards of Conduct |
 | `resources/` | Link library and tax figures |
+| `404.html` | Shown when an address is wrong |
 
 ## Yearly update
 
@@ -59,4 +66,4 @@ In mid-January, read Pub 4491-X for late changes.
 
 ## Try it on your computer
 
-Open `index.html` in a browser. No server is needed.
+Open `index.html` in a browser. No server is needed. To run the check yourself, install Node and use `node tools/check.js`.

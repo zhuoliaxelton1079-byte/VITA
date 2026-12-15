@@ -7,7 +7,9 @@
   "use strict";
   var ROOT = document.body.getAttribute("data-root") || "";
   var PAGE = document.body.getAttribute("data-page") || "";
-  var S = window.SITE;
+  /* A typing mistake in a data file must not take the menu down with it. */
+  var S = window.SITE || { taxYear: "", season: "", reviewed: "", contact: { email: "vita@uwgb.edu", place: "" }, links: {}, figures: {}, announcements: [], changelog: [] };
+  var SCHEDULE = window.SCHEDULE || [], RESOURCES = window.RESOURCES || [];
 
   var NAV = [
     { label: "Start here", items: [
@@ -93,7 +95,7 @@
   }
   /* Form title: the tax year, drawn the way IRS forms show it */
   var title = document.querySelector(".form-title") || document.querySelector(".page-head > div, .hero");
-  if (title) title.appendChild(el("div", { class: "tax-year" }, "<div aria-hidden=\"true\"><i>" + String(S.taxYear).slice(0, 2) + "</i>" + String(S.taxYear).slice(2) + "</div><small>For " + S.taxYear + " returns</small>"));
+  if (title && S.taxYear) title.appendChild(el("div", { class: "tax-year" }, "<div aria-hidden=\"true\"><i>" + String(S.taxYear).slice(0, 2) + "</i>" + String(S.taxYear).slice(2) + "</div><small>For " + S.taxYear + " returns</small>"));
   document.querySelectorAll("[data-reviewed]").forEach(function (n) { n.textContent = S.reviewed; });
 
   /* ----- Figures and links kept in site-data.js ----- */
@@ -176,9 +178,12 @@
       var others = document.querySelectorAll(".sheet, .block > :not(.sheet)");
       others.forEach(function (o) { if (o !== sheet) o.classList.add("print-hide"); });
       document.body.classList.add("print-one");
+      /* Phones return from print() before the page is captured, so clean up afterward. */
+      window.addEventListener("afterprint", function () {
+        document.body.classList.remove("print-one");
+        others.forEach(function (o) { o.classList.remove("print-hide"); });
+      }, { once: true });
       window.print();
-      document.body.classList.remove("print-one");
-      others.forEach(function (o) { o.classList.remove("print-hide"); });
     });
     clear.addEventListener("click", function () {
       saved = {};
@@ -203,7 +208,7 @@
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
   function upcoming() {
-    return window.SCHEDULE.filter(function (e) { return !e.date || e.date >= today(); })
+    return SCHEDULE.filter(function (e) { return !e.date || e.date >= today(); })
       .sort(function (a, b) { return (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0; });
   }
   function eventRow(e) {
@@ -230,11 +235,11 @@
   /* ----- Resource library ----- */
   var lib = $("resource-list");
   if (lib) {
-    var topics = window.RESOURCES.map(function (r) { return r.topic; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    var topics = RESOURCES.map(function (r) { return r.topic; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
     topics.forEach(function (t) { $("f-topic").appendChild(el("option", { value: t }, esc(t))); });
     var drawLib = function () {
       var words = $("f-search").value.toLowerCase().split(/\s+/).filter(Boolean), t = $("f-topic").value;
-      var found = window.RESOURCES.filter(function (r) {
+      var found = RESOURCES.filter(function (r) {
         var hay = (r.title + " " + r.text + " " + r.topic).toLowerCase();
         return (!t || r.topic === t) && words.every(function (w) { return hay.indexOf(w) > -1; });
       });

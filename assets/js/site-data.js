@@ -11,7 +11,6 @@ window.SITE = {
 
   contact: {
     email: "vita@uwgb.edu",
-    coordinator: "Zhuoli Axelton, VITA director",
     phone: "(920) 465-2719",
     place: "Center for Financial Wellness, Wood Hall 118, UW-Green Bay"
   },

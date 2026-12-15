@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1040-NR participant guide for international students | UWGB VITA Hub</title>
 <meta name="description" content="Self-filing guide for international students and scholars: Form 8843, Form 1040-NR, and Wisconsin Form 1NPR for tax year 2026.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<meta property="og:title" content="1040-NR participant guide for international students | UWGB VITA Hub">
+<meta property="og:description" content="Self-filing guide for international students and scholars: Form 8843, Form 1040-NR, and Wisconsin Form 1NPR for tax year 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UWGB VITA Hub">
+<meta name="theme-color" content="#14261f">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/hub.css">
   <link rel="stylesheet" href="../assets/international.css">
 </head>
 <body class="hub guide" data-page="international/index.html" data-root="../">
-<a class="skip-link" href="#overview">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <header id="site-header"></header>
 <noscript><p class="hub-fallback">The menu, calculators, and treaty tables on this page need JavaScript. <a href="../index.html">Go to the VITA Hub home page</a>.</p></noscript>
 
 <!-- ===== HERO ===== -->
+<main id="main" tabindex="-1">
 <div class="hero" id="top">
   <h1>International Student Tax Filing Guide</h1>
   <p>For F-1 and J-1 students and scholars who file their own Form 8843, Form 1040-NR, and Wisconsin Form 1NPR. Used in the <a href="../workshops/index.html">UWGB 1040-NR workshop</a>.</p>
@@ -32,21 +39,19 @@
 <div class="main-layout">
 
 <!-- Floating reveal button (shown when sidebar is collapsed) -->
-<button class="sidebar-reveal-btn" id="sidebarRevealBtn" onclick="toggleSidebar()" title="Open navigation">Nav</button>
+<button type="button" class="sidebar-reveal-btn" id="sidebarRevealBtn" onclick="toggleSidebar()" aria-label="Show page menu">Menu</button>
 
 <!-- ===== SIDEBAR ===== -->
 <aside class="sidebar" id="mainSidebar">
-  <nav class="sidebar-nav">
-    <h3>Navigation <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse navigation">&times;</button></h3>
+  <nav class="sidebar-nav" aria-label="On this page">
+    <h2>On this page <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="Hide page menu">&times;</button></h2>
     <ul>
       <li><a href="#overview" class="nav-link">Overview</a></li>
       <li><a href="#residency" class="nav-link">Residency Test Tool</a></li>
       <li><a href="#documents" class="nav-link">Required Documents</a></li>
       <li><a href="#treaty" class="nav-link">Treaty Benefits Tool</a></li>
-      <li class="divider" role="presentation"></li>
       <li><a href="#federal" class="nav-link">Federal Return (1040-NR)</a></li>
       <li><a href="#wisconsin" class="nav-link">Wisconsin Return (1NPR)</a></li>
-      <li class="divider" role="presentation"></li>
       <li><a href="#taxslayer" class="nav-link">Filing Software</a></li>
       <li><a href="#checklist" class="nav-link">Final Checklist</a></li>
       <li><a href="#fica" class="nav-link">FICA Exemption</a></li>
@@ -55,14 +60,14 @@
     </ul>
   </nav>
   <div class="progress-bar">
-    <h4>Checklist Progress</h4>
+    <h3>Checklist Progress</h3>
     <div class="progress-track"><div class="progress-fill" id="sidebarProgress"></div></div>
     <div class="progress-label" id="sidebarProgressLabel">0 of 20 items completed</div>
   </div>
 </aside>
 
 <!-- ===== CONTENT ===== -->
-<main class="content-area">
+<div class="content-area">
 
 <!-- ===== SECTION 1: OVERVIEW ===== -->
 <section class="section" id="overview">
@@ -75,19 +80,19 @@
 
     <div class="card-grid">
       <div class="info-card">
-        <h4>Filing Deadline</h4>
+        <h3>Filing Deadline</h3>
         <p><strong>April 15, 2027</strong> if you had U.S. wages with tax withheld. <strong>June 15, 2027</strong> if you file Form 8843 alone, or had no wages subject to withholding.</p>
       </div>
       <div class="info-card">
-        <h4>Your Form</h4>
+        <h3>Your Form</h3>
         <p>Most F-1/J-1 students file <strong>Form 1040-NR</strong> (not the regular 1040).</p>
       </div>
       <div class="info-card">
-        <h4>State Return</h4>
+        <h3>State Return</h3>
         <p>Wisconsin nonresidents (including international students) also file <strong>Form 1NPR</strong> for Wisconsin-source income.</p>
       </div>
       <div class="info-card">
-        <h4>Form 8843</h4>
+        <h3>Form 8843</h3>
         <p>Required for F-1 and J-1 students and scholars who are nonresidents, even with no U.S. income.</p>
       </div>
     </div>
@@ -97,7 +102,7 @@
     </div>
 
     <h3 style="margin: 20px 0 12px; color: var(--primary);">Who Must File What?</h3>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Who must file what">
       <table>
         <thead><tr><th>Situation</th><th>Federal Forms Required</th><th>Wisconsin Form</th><th>Deadline</th></tr></thead>
         <tbody>
@@ -111,13 +116,13 @@
 
     <div class="tab-container">
       <div class="tab-buttons">
-        <button class="tab-btn active" onclick="switchTab(this, 'tab-income-taxable')">Taxable Income</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-income-exempt')">Exempt Income</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-special-rules')">Special Rules</button>
+        <button type="button" class="tab-btn active" onclick="switchTab(this, 'tab-income-taxable')">Taxable Income</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-income-exempt')">Exempt Income</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-special-rules')">Special Rules</button>
       </div>
       <div class="tab-panel active" id="tab-income-taxable">
         <h4 style="color:var(--primary);margin-bottom:12px;">Common Taxable U.S. Source Income</h4>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Common taxable U.S. source income">
           <table>
             <thead><tr><th>Income Type</th><th>Form</th><th>Notes</th></tr></thead>
             <tbody>
@@ -141,7 +146,7 @@
       </div>
       <div class="tab-panel" id="tab-special-rules">
         <h4 style="color:var(--accent);margin-bottom:12px;">Special Rules for Nonresident Aliens</h4>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Special rules for nonresident aliens">
           <table>
             <thead><tr><th>Rule</th><th>Details</th></tr></thead>
             <tbody>
@@ -241,14 +246,14 @@
             <input type="number" id="days2024" min="0" max="366" placeholder="e.g., 365" oninput="calcSPT()">
           </div>
         </div>
-        <div id="sptCalcResult" style="background:var(--gray-bg);border-radius:0;padding:12px;font-size:15px;margin-bottom:12px;display:none;">
+        <div id="sptCalcResult" style="background:var(--plain);border-radius:0;padding:12px;font-size:15px;margin-bottom:12px;display:none;">
           <strong>SPT Calculation:</strong> <span id="sptFormula"></span>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="calculateResidency()">Determine My Tax Status</button>
+      <button type="button" class="btn-primary" onclick="calculateResidency()">Determine My Tax Status</button>
 
-      <div class="result-box" id="residencyResult">
+      <div class="result-box" id="residencyResult" aria-live="polite">
         <div class="result-header" id="residencyResultHeader"></div>
         <div class="result-body" id="residencyResultBody"></div>
       </div>
@@ -265,34 +270,34 @@
   <div class="section-body">
     <div class="card-grid">
       <div class="info-card">
-        <h4>Immigration Documents</h4>
+        <h3>Immigration Documents</h3>
         <p>Passport, visa type (F-1/J-1), I-20 (F-1) or DS-2019 (J-1), I-94 arrival/departure record</p>
       </div>
       <div class="info-card">
-        <h4>Tax ID</h4>
+        <h3>Tax ID</h3>
         <p>Social Security Number (SSN) if authorized to work, or ITIN (Individual Taxpayer Identification Number) if you have U.S. taxable income but no SSN (e.g., taxable scholarship recipients, or those not authorized to work)</p>
       </div>
       <div class="info-card">
-        <h4>Income Documents</h4>
+        <h3>Income Documents</h3>
         <p>W-2 (wages), 1042-S (scholarships/treaty), 1099-INT/DIV/B (investment income)</p>
       </div>
       <div class="info-card">
-        <h4>Travel History</h4>
+        <h3>Travel History</h3>
         <p>Entry and exit dates for past 3 years — needed for Schedule OI and Form 8843. Check at i94.cbp.dhs.gov</p>
       </div>
     </div>
 
     <h3 style="margin:20px 0 12px;color:var(--primary);">Understanding Your Tax Forms</h3>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tax forms you may receive">
       <table>
         <thead><tr><th>Form</th><th>Issued By</th><th>What It Reports</th><th>Action Required</th></tr></thead>
         <tbody>
-          <tr><td><strong>W-2</strong></td><td>Your employer</td><td>Wages, federal/state tax withheld, FICA</td><td>Enter all boxes into tax software</td></tr>
-          <tr><td><strong>1042-S</strong></td><td>University / payer</td><td>Scholarships, fellowships, treaty-exempt income</td><td>Report taxable portion only; use school's breakdown</td></tr>
-          <tr><td><strong>1099-INT</strong></td><td>Bank</td><td>Interest income</td><td>Usually exempt for nonresidents — retain the form</td></tr>
-          <tr><td><strong>1099-DIV</strong></td><td>Broker</td><td>Dividend income</td><td>Report if required; 30% withholding may apply</td></tr>
-          <tr><td><strong>1099-B</strong></td><td>Broker</td><td>Gains and losses from sales</td><td>If you were in the U.S. 183 days or more, report net gains on U.S. stock on Schedule NEC</td></tr>
-          <tr><td><strong>1098-T</strong></td><td>University</td><td>Tuition paid</td><td>No education credit for nonresidents. Keep it to help work out taxable scholarship</td></tr>
+          <tr><td style="white-space:nowrap"><strong>W-2</strong></td><td>Your employer</td><td>Wages, federal/state tax withheld, FICA</td><td>Enter all boxes into tax software</td></tr>
+          <tr><td style="white-space:nowrap"><strong>1042-S</strong></td><td>University / payer</td><td>Scholarships, fellowships, treaty-exempt income</td><td>Report taxable portion only; use school's breakdown</td></tr>
+          <tr><td style="white-space:nowrap"><strong>1099-INT</strong></td><td>Bank</td><td>Interest income</td><td>Usually exempt for nonresidents — retain the form</td></tr>
+          <tr><td style="white-space:nowrap"><strong>1099-DIV</strong></td><td>Broker</td><td>Dividend income</td><td>Report if required; 30% withholding may apply</td></tr>
+          <tr><td style="white-space:nowrap"><strong>1099-B</strong></td><td>Broker</td><td>Gains and losses from sales</td><td>If you were in the U.S. 183 days or more, report net gains on U.S. stock on Schedule NEC</td></tr>
+          <tr><td style="white-space:nowrap"><strong>1098-T</strong></td><td>University</td><td>Tuition paid</td><td>No education credit for nonresidents. Keep it to help work out taxable scholarship</td></tr>
         </tbody>
       </table>
     </div>
@@ -302,9 +307,9 @@
         SSN vs. ITIN — Which Do You Need? <span class="accordion-arrow">▼</span>
       </div>
       <div class="accordion-body">
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="SSN and ITIN compared">
           <table>
-            <thead><tr><th></th><th>SSN (Social Security Number)</th><th>ITIN (Individual Taxpayer ID)</th></tr></thead>
+            <thead><tr><th>Question</th><th>SSN (Social Security Number)</th><th>ITIN (Individual Taxpayer ID)</th></tr></thead>
             <tbody>
               <tr><td><strong>Who gets it</strong></td><td>Students authorized to work in the U.S. (on-campus jobs, OPT/CPT)</td><td>Students with U.S. income but not authorized to work (e.g., scholarship recipients)</td></tr>
               <tr><td><strong>How to get it</strong></td><td>Apply at a Social Security Administration office with your I-20 and employment authorization</td><td>Apply with IRS Form W-7 along with your tax return</td></tr>
@@ -334,9 +339,9 @@
 
     <div class="tab-container">
       <div class="tab-buttons">
-        <button class="tab-btn active" onclick="switchTab(this, 'tab-treaty-tool')">Treaty Lookup Tool</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-treaty-code16')">Income Code 16 (Scholarships)</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-treaty-code20')">Income Code 20 (Wages)</button>
+        <button type="button" class="tab-btn active" onclick="switchTab(this, 'tab-treaty-tool')">Treaty Lookup Tool</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-treaty-code16')">Income Code 16 (Scholarships)</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-treaty-code20')">Income Code 20 (Wages)</button>
       </div>
 
       <div class="tab-panel active" id="tab-treaty-tool">
@@ -361,8 +366,8 @@
             </div>
           </div>
 
-          <div class="treaty-result" id="treatyResult">
-            <h4 id="treatyResultTitle"></h4>
+          <div class="treaty-result" id="treatyResult" aria-live="polite">
+            <h4 id="treatyResultTitle">Treaty result</h4>
             <p id="treatyResultDesc" style="font-size:15px;color:var(--text-muted);margin-bottom:12px;"></p>
             <div class="treaty-detail" id="treatyDetailGrid"></div>
             <div class="alert alert-info" style="margin-top:16px;">
@@ -370,7 +375,7 @@
             </div>
           </div>
 
-          <div class="no-treaty" id="noTreatyResult">
+          <div class="no-treaty" id="noTreatyResult" aria-live="polite">
             <h4>No Treaty Benefit Found</h4>
             <p id="noTreatyDesc" style="font-size:15px;margin-top:8px;"></p>
           </div>
@@ -380,7 +385,7 @@
       <div class="tab-panel" id="tab-treaty-code16">
         <h4 style="color:var(--primary);margin-bottom:4px;">Income Code 16 — Scholarship or Fellowship Grants</h4>
         <p style="font-size:15px;color:var(--text-muted);margin-bottom:12px;">These countries have treaty benefits that may exempt scholarship or fellowship income from U.S. tax. The treaty with Russia is suspended.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scholarship treaty benefits by country">
           <table>
             <thead><tr><th>Country</th><th>Max Years in U.S.</th><th>Treaty Article</th></tr></thead>
             <tbody id="code16Rows">
@@ -392,7 +397,7 @@
       <div class="tab-panel" id="tab-treaty-code20">
         <h4 style="color:var(--primary);margin-bottom:4px;">Income Code 20 — Wages / Student Employment</h4>
         <p style="font-size:15px;color:var(--text-muted);margin-bottom:12px;">These countries have treaty benefits for student wages.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Wage treaty benefits by country">
           <table>
             <thead><tr><th>Country</th><th>Annual Limit</th><th>Year Limit</th><th>Treaty Article</th></tr></thead>
             <tbody id="code20Rows">
@@ -581,7 +586,7 @@
     </div>
 
     <h3 style="margin:20px 0 12px;color:var(--primary);">Wisconsin Income Treatment Summary</h3>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Wisconsin income treatment">
       <table>
         <thead><tr><th>Income Type</th><th>Wisconsin Taxable?</th><th>Notes</th></tr></thead>
         <tbody>
@@ -609,7 +614,7 @@
     </div>
 
     <h3 style="font-size:17px;color:var(--primary);margin:24px 0 14px;font-family:var(--font-display);">Software Comparison</h3>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Software comparison">
       <table>
         <thead>
           <tr>
@@ -759,9 +764,9 @@
 
     <div class="tab-container" style="margin-top:16px;">
       <div class="tab-buttons">
-        <button class="tab-btn active" onclick="switchTab(this, 'tab-check-federal')">Federal</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-check-wi')">Wisconsin</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-check-save')">After Filing</button>
+        <button type="button" class="tab-btn active" onclick="switchTab(this, 'tab-check-federal')">Federal</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-check-wi')">Wisconsin</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-check-save')">After Filing</button>
       </div>
 
       <div class="tab-panel active" id="tab-check-federal">
@@ -821,11 +826,11 @@
       <p style="margin-bottom:10px;font-size:15px;"><strong>FICA</strong> (Federal Insurance Contributions Act) consists of two payroll taxes automatically withheld from wages:</p>
       <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;">
         <div class="info-card">
-          <h4>Social Security Tax</h4>
+          <h3>Social Security Tax</h3>
           <p><strong>6.2%</strong> of wages (up to the annual wage base limit — $184,500 for 2026). Funds retirement and disability benefits.</p>
         </div>
         <div class="info-card">
-          <h4>Medicare Tax</h4>
+          <h3>Medicare Tax</h3>
           <p><strong>1.45%</strong> of all wages (no wage cap). Funds Medicare health insurance for seniors. An additional 0.9% applies above $200,000.</p>
         </div>
       </div>
@@ -854,7 +859,7 @@
     </div>
 
     <!-- Exempt employment types -->
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="FICA exemption by visa type">
       <table>
         <thead>
           <tr>
@@ -948,9 +953,9 @@
             <option value="unauthorized">Other / Unauthorized employment</option>
           </select>
         </div>
-        <button class="btn-primary" onclick="checkFICAExemption()">Check My FICA Status</button>
+        <button type="button" class="btn-primary" onclick="checkFICAExemption()">Check My FICA Status</button>
       </div>
-      <div id="ficaResult" style="display:none;margin-top:20px;background:#fff;border:2px solid var(--ink);padding:18px;">
+      <div id="ficaResult" aria-live="polite" style="display:none;margin-top:20px;background:#fff;border:2px solid var(--ink);padding:18px;">
         <div id="ficaResultContent"></div>
       </div>
     </div>
@@ -977,7 +982,7 @@
       <div style="background:var(--primary);color:white;padding:16px 20px;display:flex;align-items:center;gap:12px;">
         <div>
           <h3 style="font-size:17px;margin:0;">Form 843 — Claim for Refund and Request for Abatement</h3>
-          <p style="font-size:15px;opacity:0.85;margin:2px 0 0;">IRS Form 843 (Rev. December 2024) | Download: <a href="https://www.irs.gov/pub/irs-pdf/f843.pdf" style="color:#ffe27d;">irs.gov/pub/irs-pdf/f843.pdf</a></p>
+          <p style="font-size:15px;margin:2px 0 0;">IRS Form 843 (Rev. December 2024) | Download: <a href="https://www.irs.gov/pub/irs-pdf/f843.pdf" style="color:#ffe27d;">irs.gov/pub/irs-pdf/f843.pdf</a></p>
         </div>
       </div>
       <div style="padding:20px;">
@@ -1011,7 +1016,7 @@
             <div class="step-content">
               <h4>Line 2 — Amount of Refund</h4>
               <p style="font-size:15px;">Enter the <strong>total dollar amount</strong> of Social Security and/or Medicare taxes withheld in error. Find this on your W-2:</p>
-              <div class="table-wrap" style="margin-top:8px;" tabindex="0" role="region" aria-label="Table">
+              <div class="table-wrap" style="margin-top:8px;" tabindex="0" role="region" aria-label="Social Security and Medicare on Form W-2">
                 <table>
                   <thead><tr><th>W-2 Box</th><th>Description</th><th>Tax Rate</th></tr></thead>
                   <tbody>
@@ -1077,14 +1082,14 @@
       <div style="background:var(--accent);color:white;padding:16px 20px;display:flex;align-items:center;gap:12px;">
         <div>
           <h3 style="font-size:17px;margin:0;">Form 8316 — Information Regarding Request for Refund of Social Security Tax</h3>
-          <p style="font-size:15px;opacity:0.85;margin:2px 0 0;">Required for F, J, or M visa holders | Download: <a href="https://www.irs.gov/pub/irs-pdf/f8316.pdf" style="color:#ffe27d;">irs.gov/pub/irs-pdf/f8316.pdf</a></p>
+          <p style="font-size:15px;margin:2px 0 0;">Required for F, J, or M visa holders | Download: <a href="https://www.irs.gov/pub/irs-pdf/f8316.pdf" style="color:#ffe27d;">irs.gov/pub/irs-pdf/f8316.pdf</a></p>
         </div>
       </div>
       <div style="padding:20px;">
         <p style="font-size:15px;margin-bottom:16px;"><strong>Form 8316 must be filed together with Form 843</strong> if you hold an F, J, or M visa. It provides the IRS with additional information to verify your eligibility for the Social Security tax refund.</p>
 
         <h4 style="color:var(--accent);font-size:15px;margin-bottom:12px;">How to Complete Form 8316</h4>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Form 8316 questions">
           <table>
             <thead>
               <tr><th>Field</th><th>What to Enter</th></tr>
@@ -1111,7 +1116,7 @@
     <h3 style="color:var(--primary);font-size:18px;margin:28px 0 12px;border-bottom:2px solid var(--border);padding-bottom:8px;">Required Documents to Attach</h3>
     <p style="font-size:15px;margin-bottom:16px;">Attach all of the following documents to your Forms 843 and 8316 when mailing to the IRS:</p>
 
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Documents to attach">
       <table>
         <thead>
           <tr><th>#</th><th>Document</th><th>Purpose</th><th>Required?</th></tr>
@@ -1249,27 +1254,27 @@
     <!-- FAQ -->
     <h3 style="color:var(--primary);font-size:18px;margin:28px 0 12px;border-bottom:2px solid var(--border);padding-bottom:8px;">Frequently Asked Questions</h3>
     <div style="display:grid;gap:12px;">
-      <details style="background:var(--gray-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
+      <details style="background:var(--plain);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
         <summary style="font-weight:700;font-size:15px;cursor:pointer;color:var(--primary);">Can I claim a FICA refund for multiple years at once?</summary>
         <p style="font-size:15px;margin-top:10px;color:var(--text);">No. You must file a <strong>separate Form 843 for each tax year</strong>. However, you can mail multiple Form 843s in the same envelope. The statute of limitations is 3 years from the return due date or 2 years from the payment date, whichever is later.</p>
       </details>
-      <details style="background:var(--gray-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
+      <details style="background:var(--plain);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
         <summary style="font-weight:700;font-size:15px;cursor:pointer;color:var(--primary);">My employer says they already paid the FICA taxes to the IRS. Can I still get a refund?</summary>
         <p style="font-size:15px;margin-top:10px;color:var(--text);">Yes. Even if your employer has already remitted the taxes to the IRS, you can still file Form 843 and Form 8316 to claim your employee's share directly from the IRS. The employer's portion is a separate matter between the employer and the IRS.</p>
       </details>
-      <details style="background:var(--gray-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
+      <details style="background:var(--plain);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
         <summary style="font-weight:700;font-size:15px;cursor:pointer;color:var(--primary);">I don't have an SSN — can I still file for a FICA refund?</summary>
         <p style="font-size:15px;margin-top:10px;color:var(--text);">Yes, but you need a Taxpayer Identification Number. Apply for an <strong>ITIN (Form W-7)</strong> if you are not eligible for an SSN. Once you receive your ITIN, use it on Form 843 and Form 8316. Note: You cannot claim a FICA refund without a TIN.</p>
       </details>
-      <details style="background:var(--gray-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
+      <details style="background:var(--plain);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
         <summary style="font-weight:700;font-size:15px;cursor:pointer;color:var(--primary);">Does the FICA refund affect my 1040-NR income tax return?</summary>
         <p style="font-size:15px;margin-top:10px;color:var(--text);">No. FICA taxes (Social Security and Medicare) are separate from federal income tax. The Form 843/8316 refund process is completely independent of your 1040-NR filing. Do not include FICA refund claims on your 1040-NR. File them separately.</p>
       </details>
-      <details style="background:var(--gray-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
+      <details style="background:var(--plain);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
         <summary style="font-weight:700;font-size:15px;cursor:pointer;color:var(--primary);">I became a resident alien during the year. Am I exempt for the whole year?</summary>
         <p style="font-size:15px;margin-top:10px;color:var(--text);">It depends on your residency start date. Under the Substantial Presence Test, residency usually starts on the <strong>first day you were in the U.S. that year</strong>. A student who was here on January 1 of year 6 is usually a resident, and owes FICA, for the whole year. A change of visa can also end the exemption. Ask a tax professional about your dates.</p>
       </details>
-      <details style="background:var(--gray-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
+      <details style="background:var(--plain);border-radius:var(--radius);padding:16px;border:1px solid var(--border);">
         <summary style="font-weight:700;font-size:15px;cursor:pointer;color:var(--primary);">Can UWGB VITA help me file Forms 843 and 8316?</summary>
         <p style="font-size:15px;margin-top:10px;color:var(--text);">No. Form 843 is out of scope for VITA, so volunteers cannot prepare it. You can follow this section yourself, ask your employer, or see a tax professional.</p>
       </details>
@@ -1292,12 +1297,12 @@
 
     <div class="tab-container" style="margin-top:20px;">
       <div class="tab-buttons">
-        <button class="tab-btn active" onclick="switchTab(this, 'tab-cx-dualstatus')">Dual-Status Year</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-cx-marriage')">Marriage &amp; Spouse</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-cx-selfemploy')">Self-Employment</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-cx-investments')">Investments</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-cx-immigration')">Immigration Change</button>
-        <button class="tab-btn" onclick="switchTab(this, 'tab-cx-other')">Other Situations</button>
+        <button type="button" class="tab-btn active" onclick="switchTab(this, 'tab-cx-dualstatus')">Dual-Status Year</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-cx-marriage')">Marriage &amp; Spouse</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-cx-selfemploy')">Self-Employment</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-cx-investments')">Investments</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-cx-immigration')">Immigration Change</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-cx-other')">Other Situations</button>
       </div>
 
       <!-- TAB: DUAL STATUS -->
@@ -1310,7 +1315,7 @@
           <li>You receive a green card (adjustment of status) during the year</li>
           <li>You leave the U.S. permanently mid-year</li>
         </ul>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Dual-status year rules">
           <table>
             <thead><tr><th>Period</th><th>Tax Treatment</th><th>Form</th></tr></thead>
             <tbody>
@@ -1330,7 +1335,7 @@
       <!-- TAB: MARRIAGE -->
       <div class="tab-panel" id="tab-cx-marriage">
         <h4 style="color:var(--primary);margin-bottom:12px;">Marriage &amp; Spouse Situations</h4>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Marriage and spouse situations">
           <table>
             <thead><tr><th>Situation</th><th>Filing Options</th><th>Complexity</th></tr></thead>
             <tbody>
@@ -1378,19 +1383,19 @@
         <p style="font-size:15px;margin:16px 0;">If you have <strong>authorized</strong> self-employment income (e.g., OPT work as an independent contractor, or authorized business activity), your tax situation becomes significantly more complex:</p>
         <div class="card-grid">
           <div class="info-card">
-            <h4>Forms Required</h4>
+            <h3>Forms Required</h3>
             <p>Schedule C (profit/loss from business) attached to Form 1040-NR; possibly Schedule SE for self-employment tax</p>
           </div>
           <div class="info-card">
-            <h4>Self-Employment Tax</h4>
+            <h3>Self-Employment Tax</h3>
             <p>Nonresident aliens on F-1/J-1 are generally exempt from self-employment tax (Social Security/Medicare) during their exempt period</p>
           </div>
           <div class="info-card">
-            <h4>Quarterly Estimates</h4>
+            <h3>Quarterly Estimates</h3>
             <p>If self-employment income exceeds $1,000 in tax liability, you may need to file quarterly estimated tax payments (Form 1040-ES NR)</p>
           </div>
           <div class="info-card">
-            <h4>Income Reporting</h4>
+            <h3>Income Reporting</h3>
             <p>Clients send Form 1099-NEC for payments of $2,000 or more in 2026. Smaller amounts are still taxable. Keep all receipts for business expenses that may be deductible</p>
           </div>
         </div>
@@ -1403,7 +1408,7 @@
       <div class="tab-panel" id="tab-cx-investments">
         <h4 style="color:var(--primary);margin-bottom:12px;">Investment Income &amp; Capital Gains</h4>
 
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Investment income rules">
           <table>
             <thead><tr><th>Income Type</th><th>Tax Treatment for NRA</th><th>Rate</th><th>Key Law</th></tr></thead>
             <tbody>
@@ -1442,7 +1447,7 @@
             </div>
 
             <h4 style="color:var(--primary);margin:16px 0 10px;">What Counts as a U.S. Real Property Interest (USRPI)?</h4>
-            <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="U.S. real property interests">
               <table>
                 <thead><tr><th>Counts as USRPI</th><th>Does NOT Count</th></tr></thead>
                 <tbody>
@@ -1461,7 +1466,7 @@
                 <div class="step-content">
                   <h4>Buyer Withholds at Closing</h4>
                   <p>The buyer is legally required to withhold from the proceeds and remit to the IRS using <strong>Form 8288</strong>:</p>
-                  <div class="table-wrap" style="margin-top:10px;" tabindex="0" role="region" aria-label="Table">
+                  <div class="table-wrap" style="margin-top:10px;" tabindex="0" role="region" aria-label="FIRPTA withholding rates">
                     <table>
                       <thead><tr><th>Situation</th><th>Withholding Rate</th></tr></thead>
                       <tbody>
@@ -1496,7 +1501,7 @@
             </div>
 
             <h4 style="color:var(--primary);margin:20px 0 10px;">FIRPTA Forms Reference</h4>
-            <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="FIRPTA forms">
               <table>
                 <thead><tr><th>Form</th><th>Who Files</th><th>Purpose</th><th>Deadline</th></tr></thead>
                 <tbody>
@@ -1676,9 +1681,10 @@
   </div>
 </section>
 
+</div>
+</div>
+</div>
 </main>
-</div>
-</div>
 
 <!-- ===== FOOTER ===== -->
 <footer id="site-footer"></footer>
