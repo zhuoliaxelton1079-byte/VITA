@@ -21,7 +21,7 @@ window.SITE = {
     certification: { url: "https://linklearncertification.com/", label: "VITA/TCE Central (certification tests)" },
     taxslayer: { url: "https://vita.taxslayerpro.com/ProAvalon/CoreLink/Index?ReturnUrl=%2fProAvalon%2fLogin%2fLogOff", label: "TaxSlayer Production sign-in" },
     practiceLab: { url: "https://vita.taxslayerpro.com/IRSTraining", label: "TaxSlayer Practice Lab" },
-    upload: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdKZSO9o23vMAU7OL7UvO678BtzgZzEq2MzVgqEvGeZKeHW4A/viewform", label: "VITA File Upload Central (Google sign-in needed)" },
+    upload: { url: "https://uwgreenbay.ca1.qualtrics.com/jfe/form/SV_80MxifRqNG4fk2y", label: "Form 13615 upload form" },
     workshopSignup: { url: "https://uwgbcenterfinwell.as.me/schedule/7a6dd545", label: "Taxpayer appointment and workshop booking" },
 
     /* Waiting on the coordinator. Paste the link in place of null once access is restricted. */
@@ -50,10 +50,10 @@ window.SITE = {
 
   /* Shown on the home page, newest first. Keep it to about four. href is where the title links. */
   announcements: [
-    { title: "Start your certification now", text: "The online courses for 2026 returns are ready. You do not need to wait for the kickoff.", href: "volunteer/training.html" },
-    { title: "Use the October 2026 Form 13614-C", text: "Every return needs the current intake form. For 1040-NR returns use Form 13614-NR (October 2026).", href: "compliance/index.html#qsr2" },
-    { title: "Pulling last year's data into a return", text: "Choose \"Pull Data to Current Return\" when you start. Do not bring prior-year notes forward. Then enter the taxpayer's newest IP PIN. An old or missing IP PIN causes a reject.", href: "operations/in-person.html#prepare" },
-    { title: "Volunteer Tax Alerts", text: "Read each IRS alert within seven business days of release.", href: "https://www.irs.gov/individuals/quality-and-tax-alerts-for-irs-volunteer-programs" }
+    { title: "Start your certification now", text: "The online courses for 2026 returns are open now, so there's no need to wait for the kickoff.", href: "volunteer/training.html" },
+    { title: "Use the October 2026 Form 13614-C", text: "Every return needs the current intake form. For 1040-NR returns, use Form 13614-NR (October 2026).", href: "compliance/index.html#qsr2" },
+    { title: "Pulling last year's data into a return", text: "Choose \"Pull Data to Current Return\" when you start, but leave last year's notes behind. Then enter the taxpayer's newest IP PIN, because an old or missing one causes a reject.", href: "operations/in-person.html#prepare" },
+    { title: "Volunteer Tax Alerts", text: "Read each new IRS alert within seven business days after it comes out.", href: "https://www.irs.gov/individuals/quality-and-tax-alerts-for-irs-volunteer-programs" }
   ],
 
   /* Shown at the bottom of the Site materials page. */
