@@ -288,26 +288,6 @@
     drawLib();
   }
 
-  /* ----- Role picker (Pub 5166, Rev. 10-2026, training table) ----- */
-  var VSC = "Volunteer Standards of Conduct (Pub 4961)", INTAKE = "Intake/Interview and Quality Review (Pub 5101)";
-  var ROLES = {
-    greeter: { need: [VSC], note: "You may greet, give directions, and help with equipment. You may not help with Form 13614-C, assign returns, or answer tax questions without more certification." },
-    intake: { need: [VSC, INTAKE, "Tax law, if you answer any tax law question. The level must match the question"], note: "Covers greeters, screeners, and client facilitators who help with Form 13614-C or assign returns." },
-    preparer: { need: [VSC, INTAKE, "Tax law: Basic or higher, matched to the return"], uwgb: "Advanced tax law certification", note: "You may prepare only the topics covered by your certification." },
-    reviewer: { need: [VSC, INTAKE, "Tax law at or above the level of every return you review"], uwgb: "Advanced tax law certification", note: "You can never review a return you prepared." },
-    nr: { need: [VSC, INTAKE, "Advanced tax law", "Foreign Student and Scholar"], note: "IRS rules require Advanced before this specialty test. Use Form 13614-NR and Pub 4011." },
-    fsa: { need: [VSC, "Tax law, if you answer tax law questions. The level must match the question"], uwgb: "Ask the coordinator which tax law level the workshop needs", note: "Helping only with screens, printing, or login needs Standards of Conduct alone. For the 1040-NR workshop, tax questions need Foreign Student and Scholar certification." },
-    coordinator: { need: [VSC, INTAKE, "Site Coordinator training and test (Pub 5088)", "Tax law, if you prepare, review, correct rejects, or answer tax questions"], note: "Applies to alternates too. Pass the Site Coordinator Test before doing any coordinator duty." },
-    instructor: { need: [VSC, INTAKE, "Tax law: Advanced or higher, matched to what you teach"], note: "Certify before you teach." }
-  };
-  var role = $("role");
-  if (role) role.addEventListener("change", function () {
-    var r = ROLES[role.value], out = $("role-answer");
-    if (!r) { out.innerHTML = ""; return; }
-    out.innerHTML = '<h3>What you need</h3><p><span class="rule rule-irs">IRS minimum</span></p><ul>' + r.need.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>" +
-      (r.uwgb ? '<p><span class="rule rule-uwgb">UWGB</span> ' + r.uwgb + "</p>" : "") + "<p>" + r.note + "</p><p>Everyone also signs Form 13615 and shows a government-issued photo ID before the first shift.</p>";
-  });
-
   /* ----- "Where should this return go?" ----- */
   var router = $("router-form");
   if (router) router.addEventListener("submit", function (ev) {
