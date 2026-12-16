@@ -86,7 +86,7 @@ window.RESOURCES = (function () {
     { title: "UWGB VITA website", topic: "Taxpayer help", rev: "", url: "https://www.uwgb.edu/vita/", text: "Public page for taxpayers." },
     { title: "Book an appointment or workshop", topic: "Taxpayer help", rev: "", url: "https://uwgbcenterfinwell.as.me/schedule/7a6dd545", text: "Taxpayer booking page." },
     { title: "IRS refund status", topic: "Taxpayer help", rev: "", url: "https://www.irs.gov/refunds", text: "Where's My Refund." },
-    { title: "Find another VITA or TCE site", topic: "Taxpayer help", rev: "", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", text: "For people we cannot serve." },
+    { title: "Find another VITA or TCE site", topic: "Taxpayer help", rev: "", url: "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", text: "For people we can't serve." },
     { title: "Wood Hall parking lot", topic: "Taxpayer help", rev: "", url: "https://www.google.com/maps/place/Wood+Hall+Lot/@44.5310807,-87.9278901,17z", text: "Directions for in-person visits." },
     { title: "Scan documents with an iPhone", topic: "Taxpayer help", rev: "", url: "https://support.apple.com/en-us/108963", text: "Steps to share with online taxpayers." },
     { title: "Scan with the Center for Financial Wellness scanner", topic: "Taxpayer help", rev: "", url: "https://scribehow.com/viewer/How_to_Scan_a_File__rQxivmpWREmoacRvXfOgLg", text: "Steps for the on-site scanner." },

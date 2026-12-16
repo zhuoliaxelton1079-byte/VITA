@@ -113,8 +113,8 @@
   var footer = $("site-footer");
   if (footer) {
     footer.className = "hub-footer";
-    footer.innerHTML = "<div><div><p><strong>Schwab Center for Financial Wellness VITA Program, Volunteer Hub.</strong> This site supports IRS training. It does not replace it. When this site and a current IRS publication differ, follow the IRS publication and tell the coordinator.</p>" +
-      "<p>This site stores no volunteer or taxpayer information. Checklist marks stay in your own browser.</p></div>" +
+    footer.innerHTML = "<div><div><p><strong>Schwab Center for Financial Wellness VITA Program, Volunteer Hub.</strong> This site supports IRS training, but it doesn't replace it. If this site and a current IRS publication ever disagree, follow the IRS publication and let the coordinator know.</p>" +
+      "<p>This site doesn't store any volunteer or taxpayer information. Checklist marks stay in your own browser.</p></div>" +
       '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + '</a>. <a href="' + url("resources/site-materials.html#contact") + '">Who to ask</a></p><p>' + esc(S.contact.place) + "</p><p>Last reviewed " + esc(S.reviewed) + "</p></div></div>";
   }
   /* The tax year, at the right of the title band */
