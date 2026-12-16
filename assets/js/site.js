@@ -1,5 +1,5 @@
 /* ============================================================
-   Shared page behavior: header, footer, page menu, figures,
+   Shared page behavior: top bar, left pane, footer, page menu, figures,
    links, checklists, and the interactive tools.
    Content lives in the HTML pages and the *-data.js files.
    ============================================================ */
@@ -11,28 +11,34 @@
   var S = window.SITE || { taxYear: "", season: "", reviewed: "", contact: { email: "vita@uwgb.edu", place: "" }, links: {}, figures: {}, announcements: [], changelog: [] };
   var SCHEDULE = window.SCHEDULE || [], RESOURCES = window.RESOURCES || [];
 
+  /* The left pane. tools/check.js confirms that every page listed here exists. */
   var NAV = [
-    { label: "Start here", items: [
-      ["volunteer/index.html", "Onboarding steps"],
+    { label: "Home", href: "index.html" },
+    { label: "Onboarding", items: [
+      ["volunteer/index.html", "Steps to your first shift"],
       ["volunteer/training.html", "Training and certification"],
       ["volunteer/schedule.html", "Schedule and sign-up"]
     ] },
-    { label: "Operations", items: [
-      ["operations/in-person.html", "In-person shift"],
-      ["operations/online.html", "Online shift"],
+    { label: "Traditional Operations", items: [
+      ["operations/in-person.html", "In-person operation"],
+      ["operations/online.html", "Online operation"],
       ["operations/efile.html", "E-file and follow-up"],
       ["operations/tools.html", "Lookup tools and scanning"],
       ["operations/checklists.html", "Printable checklists"]
     ] },
-    { label: "Workshops", items: [
-      ["workshops/index.html", "How self-filing workshops run"],
-      ["workshops/1040-facilitator.html", "1040: facilitator guide"],
-      ["workshops/1040-participant.html", "1040: participant guide"],
-      ["workshops/1040nr-facilitator.html", "1040-NR: facilitator guide"],
-      ["international/index.html", "1040-NR: participant guide"]
+    { label: "Facilitated Self-Assistance", items: [
+      ["workshops/index.html", "How workshops run"],
+      ["workshops/1040-facilitator.html", "1040 workshop: facilitator"],
+      ["workshops/1040-participant.html", "1040 workshop: participant"],
+      ["workshops/1040nr-facilitator.html", "1040-NR workshop: facilitator"],
+      ["international/index.html", "1040-NR workshop: participant"]
     ] },
-    { label: "Rules", href: "compliance/index.html" },
-    { label: "All links", href: "resources/index.html" }
+    { label: "Resources", items: [
+      ["resources/index.html", "IRS publications and links"],
+      ["resources/site-materials.html", "Site materials"],
+      ["compliance/index.html", "Rules and compliance"],
+      ["resources/season-prep.html", "Coordinator season prep"]
+    ] }
   ];
 
   function el(tag, attrs, html) {
@@ -53,45 +59,63 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* not saved */ } }
   };
 
-  /* ----- Header and footer ----- */
+  /* ----- Top bar, left pane, and footer ----- */
+  var PUBLIC_SITE = "https://www.uwgb.edu/vita/";
   var header = $("site-header");
   if (header) {
     var html = NAV.map(function (g) {
-      if (g.href) return '<a href="' + url(g.href) + '"' + (g.href === PAGE ? ' class="here" aria-current="page"' : "") + ">" + g.label + "</a>";
-      var here = g.items.some(function (i) { return i[0] === PAGE; });
-      return "<details" + (here ? ' class="here"' : "") + "><summary>" + g.label + '</summary><div class="hub-menu">' +
+      if (g.href) return '<a href="' + url(g.href) + '"' + (g.href === PAGE ? ' aria-current="page"' : "") + ">" + g.label + "</a>";
+      /* The section you are in starts open. On the home page, every section does. */
+      var open = PAGE === "index.html" || PAGE === "404.html" || g.items.some(function (i) { return i[0] === PAGE; });
+      return "<details" + (open ? " open" : "") + "><summary>" + g.label + '</summary><div class="hub-menu">' +
         g.items.map(function (i) {
           return '<a href="' + url(i[0]) + '"' + (i[0] === PAGE ? ' aria-current="page"' : "") + ">" + i[1] + "</a>";
         }).join("") + "</div></details>";
     }).join("");
     header.className = "hub-header";
-    header.innerHTML = '<div class="hub-bar"><a class="hub-brand" href="' + url("index.html") + '"><img src="' + url("assets/uwgb-logo.png") + '" width="214" height="38" alt="University of Wisconsin-Green Bay"><span>VITA Hub<small>For volunteers, ' + esc(S.season) +
-      '</small></span></a><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-nav">Menu</button>' +
-      '<nav class="hub-nav" id="hub-nav" aria-label="Main">' + html + "</nav></div>";
-    var nav = $("hub-nav"), toggle = header.querySelector(".hub-toggle");
+    header.innerHTML = '<div class="hub-bar"><button class="hub-toggle" type="button" aria-controls="hub-nav" aria-label="Menu">Menu</button>' +
+      '<a class="hub-brand" href="' + url("index.html") + '"><img src="' + url("assets/cfw-logo.png") + '" width="179" height="52" alt="University of Wisconsin-Green Bay Center for Financial Wellness"><span>Schwab Center VITA Program<small>Volunteer Hub, ' + esc(S.season) +
+      '</small></span></a><a class="hub-out" href="' + PUBLIC_SITE + '">UWGB VITA website</a></div>';
+    var nav = el("nav", { class: "hub-nav", id: "hub-nav", "aria-label": "Main" }, html + '<a class="hub-ext" href="' + PUBLIC_SITE + '">UWGB VITA website</a>');
+    var shade = el("div", { class: "hub-shade" });
+    header.insertAdjacentElement("afterend", nav);
+    nav.insertAdjacentElement("afterend", shade);
+
+    /* Wide screens: the pane pushes the page, and the browser remembers if it is closed.
+       Small screens: it slides over the page and always starts closed. */
+    var toggle = header.querySelector(".hub-toggle"), body = document.body;
+    var small = window.matchMedia("(max-width: 1080px)");
+    var isOpen = function () { return small.matches ? body.classList.contains("nav-open") : !body.classList.contains("nav-closed"); };
+    var syncPane = function () {
+      toggle.setAttribute("aria-expanded", String(isOpen()));
+      /* Keep keyboard focus out of the page behind an open slide-over menu. */
+      [$("main"), $("site-footer")].forEach(function (n) { if (n) n.inert = small.matches && isOpen(); });
+    };
+    var closeSlide = function (focus) {
+      body.classList.remove("nav-open");
+      syncPane();
+      if (focus) toggle.focus();
+    };
+    if (store.get("vita-hub:pane").closed) body.classList.add("nav-closed");
+    syncPane();
     toggle.addEventListener("click", function () {
-      toggle.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+      if (small.matches) body.classList.toggle("nav-open");
+      else store.set("vita-hub:pane", { closed: body.classList.toggle("nav-closed") });
+      syncPane();
     });
-    var menus = nav.querySelectorAll("details");
-    menus.forEach(function (d) {
-      d.addEventListener("toggle", function () {
-        if (d.open) menus.forEach(function (o) { if (o !== d) o.open = false; });
-      });
-    });
-    document.addEventListener("click", function (e) {
-      if (!header.contains(e.target)) menus.forEach(function (d) { d.open = false; });
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      menus.forEach(function (d) { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
-    });
+    shade.addEventListener("click", function () { closeSlide(false); });
+    nav.addEventListener("click", function (e) { if (small.matches && e.target.closest("a")) closeSlide(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && small.matches && isOpen()) closeSlide(true); });
+    small.addEventListener("change", function () { closeSlide(false); });
+    var current = nav.querySelector("[aria-current]");
+    if (current && current.offsetTop > nav.clientHeight) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
   }
   var footer = $("site-footer");
   if (footer) {
     footer.className = "hub-footer";
-    footer.innerHTML = "<div><div><p><strong>For UWGB VITA volunteers.</strong> This site supports IRS training. It does not replace it. When this site and a current IRS publication differ, follow the IRS publication and tell the coordinator.</p>" +
+    footer.innerHTML = "<div><div><p><strong>Schwab Center for Financial Wellness VITA Program, Volunteer Hub.</strong> This site supports IRS training. It does not replace it. When this site and a current IRS publication differ, follow the IRS publication and tell the coordinator.</p>" +
       "<p>This site stores no volunteer or taxpayer information. Checklist marks stay in your own browser.</p></div>" +
-      '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + "</a></p><p>" + esc(S.contact.place) + "</p><p>Last reviewed " + esc(S.reviewed) + "</p></div></div>";
+      '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + '</a>. <a href="' + url("resources/site-materials.html#contact") + '">Who to ask</a></p><p>' + esc(S.contact.place) + "</p><p>Last reviewed " + esc(S.reviewed) + "</p></div></div>";
   }
   /* The tax year, at the right of the title band */
   var title = document.querySelector(".page-head > div, .hero");
@@ -213,12 +237,18 @@
   }
   function eventRow(e) {
     var day = e.date ? new Date(e.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "Date to be announced";
-    return '<li><div class="side">' + day + "</div><div><h3>" + esc(e.title) + "</h3><p>" + esc(e.when) + (e.where ? ". " + esc(e.where) : "") + "</p>" +
+    return '<li><div class="side">' + day + "</div><div><h3>" + (e.page ? '<a href="' + esc(url(e.page)) + '">' + esc(e.title) + "</a>" : esc(e.title)) + "</h3><p>" + esc(e.when) + (e.where ? ". " + esc(e.where) : "") + "</p>" +
       (e.note ? "<p>" + esc(e.note) + "</p>" : "") + '<p class="muted">' + esc(e.type) + " for: " + esc(e.roles.join(", ")) + "</p></div><div>" + (e.link ? linkHtml(e.link) : "") + "</div></li>";
   }
+  function coordinatorOnly(e) { return e.roles.length === 1 && e.roles[0] === "Coordinator"; }
+  /* Home: dates for volunteers. Coordinator-only deadlines are on the season prep page. */
   var next = $("next-dates");
-  if (next) next.innerHTML = upcoming().filter(function (e) { return e.date; }).slice(0, 3).map(eventRow).join("") ||
-    "<li><p>No dated events yet. See the full schedule.</p></li>";
+  if (next) next.innerHTML = upcoming().filter(function (e) { return !coordinatorOnly(e); }).map(function (e) {
+    var day = e.date ? new Date(e.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "To be announced";
+    return '<li><div class="side">' + day + '</div><div><a href="' + esc(url(e.page || "volunteer/schedule.html")) + '">' + esc(e.title) + "</a></div></li>";
+  }).join("");
+  var coord = $("coordinator-dates");
+  if (coord) coord.innerHTML = upcoming().filter(function (e) { return e.date && coordinatorOnly(e); }).map(eventRow).join("") || "<li><p>No coordinator deadlines are left this season.</p></li>";
   var sched = $("schedule-list");
   if (sched) {
     var drawSched = function () {
@@ -233,6 +263,13 @@
   }
 
   /* ----- Resource library ----- */
+  function resourceRow(r) {
+    return '<li><div class="side">' + esc(r.topic) + '</div><div><h3><a href="' + esc(r.url) + '">' + esc(r.title) + "</a></h3><p>" + esc(r.text) + '</p></div><div class="muted">' + (r.rev ? "Edition: " + esc(r.rev) : "") + "</div></li>";
+  }
+  /* A short list of one topic, such as data-topic="Training" */
+  document.querySelectorAll("[data-topic]").forEach(function (ul) {
+    ul.innerHTML = RESOURCES.filter(function (r) { return r.topic === ul.getAttribute("data-topic"); }).map(resourceRow).join("");
+  });
   var lib = $("resource-list");
   if (lib) {
     var topics = RESOURCES.map(function (r) { return r.topic; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
@@ -243,9 +280,7 @@
         var hay = (r.title + " " + r.text + " " + r.topic).toLowerCase();
         return (!t || r.topic === t) && words.every(function (w) { return hay.indexOf(w) > -1; });
       });
-      lib.innerHTML = found.map(function (r) {
-        return '<li><div class="side">' + esc(r.topic) + '</div><div><h3><a href="' + esc(r.url) + '">' + esc(r.title) + "</a></h3><p>" + esc(r.text) + '</p></div><div class="muted">' + (r.rev ? "Edition: " + esc(r.rev) : "") + "</div></li>";
-      }).join("") || "<li><p>No links match. Try one word, such as \"homestead\" or \"13614\".</p></li>";
+      lib.innerHTML = found.map(resourceRow).join("") || "<li><p>No links match. Try one word, such as \"homestead\" or \"13614\".</p></li>";
       $("resource-count").textContent = found.length + (found.length === 1 ? " link" : " links");
     };
     $("f-search").addEventListener("input", drawLib);
@@ -283,7 +318,7 @@
     if (!status || !scope || !income || !how) {
       r = ["ask", "Answer all four questions", "Each answer can change where the return goes."];
     } else if (status === "other") {
-      r = ["stop", "Refer to a tax professional", "Returns for other nonresidents and for dual-status years are outside what UWGB volunteers prepare."];
+      r = ["stop", "Refer to a tax professional", "Returns for other nonresidents and for dual-status years are outside what our volunteers prepare."];
     } else if (status === "unsure") {
       r = ["ask", "Settle tax residency first", "Use the " + L("international/index.html#residency", "residency calculator") + " or the charts in Pub 4011. Then come back and answer again."];
     } else if (scope === "yes") {
