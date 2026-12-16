@@ -12,6 +12,8 @@ window.SITE = {
   contact: {
     email: "vita@uwgb.edu",
     phone: "(920) 465-2719",
+    /* Google Voice number. Only the site coordinator uses it, for every call back to a taxpayer. */
+    callback: "(920) 785-8878",
     place: "Center for Financial Wellness, Wood Hall 118, UW-Green Bay"
   },
 

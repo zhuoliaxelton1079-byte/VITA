@@ -34,26 +34,31 @@
 
 <section class="block" id="router">
   <h2>Where should this return go?</h2>
-<p>Answer four general questions. Don't type any taxpayer information. Nothing is saved.</p>
+<p>Answer five general questions. Don't type any taxpayer information. Nothing is saved.</p>
 <form class="tool-box" id="router-form">
-<fieldset><legend>1. What is the taxpayer's status for 2026?</legend>
+<fieldset><legend>1. Which tax year is the return for?</legend>
+<label class="opt"><input type="radio" name="year" value="current"><span>2026</span></label>
+<label class="opt"><input type="radio" name="year" value="prior"><span>2023, 2024, or 2025</span></label>
+<label class="opt"><input type="radio" name="year" value="older"><span>2022 or earlier</span></label>
+</fieldset>
+<fieldset><legend>2. What is the taxpayer's status for that year?</legend>
 <label class="opt"><input type="radio" name="status" value="resident"><span>U.S. citizen, or resident for tax purposes all year</span></label>
 <label class="opt"><input type="radio" name="status" value="nr"><span>Nonresident for tax purposes, here as an F, J, or M student or scholar</span></label>
 <label class="opt"><input type="radio" name="status" value="unsure"><span>Not sure whether they are a resident for tax purposes</span></label>
 <label class="opt"><input type="radio" name="status" value="other"><span>Other nonresident, or resident for only part of the year</span></label>
 </fieldset>
-<fieldset><legend>2. Is any topic outside VITA scope?</legend>
+<fieldset><legend>3. Is any topic outside VITA scope?</legend>
 <p class="muted">Form 1040 examples: self-employment with a loss, a home office, or expenses over $50,000; digital asset sales; most rental income. Form 1040-NR examples: any self-employment, Form 1095-A, rental income, or stock sales over $10,000.</p>
 <label class="opt"><input type="radio" name="scope" value="no"><span>No</span></label>
 <label class="opt"><input type="radio" name="scope" value="yes"><span>Yes</span></label>
 <label class="opt"><input type="radio" name="scope" value="unsure"><span>Not sure</span></label>
 </fieldset>
-<fieldset><legend>3. Is income within our limit?</legend>
+<fieldset><legend>4. Is income within our limit?</legend>
 <p class="muted">When a volunteer prepares the return: <span data-fig="limitPrep">see the figures table</span>. For self-filing: <span data-fig="limitFsa">see the figures table</span>.</p>
 <label class="opt"><input type="radio" name="income" value="under"><span>Yes</span></label>
 <label class="opt"><input type="radio" name="income" value="over"><span>No</span></label>
 </fieldset>
-<fieldset><legend>4. What does the taxpayer want?</legend>
+<fieldset><legend>5. What does the taxpayer want?</legend>
 <label class="opt"><input type="radio" name="how" value="inperson"><span>A volunteer prepares the return, in person</span></label>
 <label class="opt"><input type="radio" name="how" value="online"><span>A volunteer prepares the return, online</span></label>
 <label class="opt"><input type="radio" name="how" value="self"><span>To file their own return, with help nearby</span></label>
@@ -85,7 +90,7 @@
 <tr><th scope="row">Homestead credit, owner</th><td>Property tax bill</td></tr>
 <tr><th scope="row">Veterans and surviving spouses property tax credit</th><td>Property tax bill and proof of payment. Add the certification from the Wisconsin Department of Veterans Affairs (WDVA) the first year the credit is claimed</td></tr>
 </tbody></table></div><div class="alert alert-info"><p>A taxpayer who claims the veterans property tax credit can't also claim the homestead credit or the school property tax credit. Homestead household income must be less than <span data-fig="homestead">see the figures table</span>.</p></div>
-<p>The VITA site keeps no copies. After the upload is confirmed, give the originals back and shred site copies.</p>
+<p>The preparer submits the upload before the taxpayer leaves. The VITA site keeps no copies. After the upload is confirmed, give the originals back and shred site copies.</p>
 <p>Sources: <a href="https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf">Form 1 instructions</a> and <a href="https://www.revenue.wi.gov/Pages/FAQS/ise-home.aspx">homestead credit questions</a>.</p>
 </section>
 <section class="block" id="scan">
