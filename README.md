@@ -1,6 +1,6 @@
-# UWGB VITA Hub
+# Schwab Center VITA Program: Volunteer Hub
 
-Website for UWGB Volunteer Income Tax Assistance (VITA) volunteers. It covers onboarding and scheduling, in-person tax preparation, online tax preparation, and two self-filing workshops (Form 1040 and Form 1040-NR).
+Website for volunteers of the Schwab Center for Financial Wellness VITA Program at UW-Green Bay. The left menu has five sections: Home, Onboarding, Traditional Operations, Facilitated Self-Assistance, and Resources.
 
 It is plain HTML, CSS, and JavaScript. There is no build step. GitHub Pages publishes the `main` branch.
 
@@ -23,7 +23,8 @@ Git keeps old versions. Deleting something later does not remove it from the his
 | Contact details, announcements, shared links, tax figures, change log | `assets/js/site-data.js` |
 | Shifts, training, workshops, deadlines | `assets/js/schedule-data.js` |
 | The link library | `assets/js/resources-data.js` |
-| The menu, role picker, or return finder | `assets/js/site.js` |
+| The left menu, role picker, or return finder | `assets/js/site.js` |
+| Coordinator task lists | `resources/season-prep.html` |
 | Words on a page | The HTML file for that page |
 | Treaty table and residency calculator | `international/index.html` and `assets/js/international.js` |
 
@@ -31,7 +32,7 @@ You can edit a file on GitHub: open it, choose the pencil, make the change, then
 
 ### The automatic check
 
-After each change, GitHub runs `tools/check.js`. It looks for typing mistakes in the data files, broken links between pages, and links that must not be public, such as Zoom or self-filing links. If it finds one, the change shows a red X, and GitHub usually emails you. Open the X to read the problem in plain words.
+After each change, GitHub runs `tools/check.js`. It looks for typing mistakes in the data files, broken links between pages, pages missing from the menu, and links that must not be public, such as Zoom or self-filing links. If it finds one, the change shows a red X, and GitHub usually emails you. Open the X to read the problem in plain words.
 
 The check does not block publishing. It cannot recognize a password, a person's name, or a wrong tax figure, so read your change before you commit.
 
@@ -39,12 +40,13 @@ The check does not block publishing. It cannot recognize a password, a person's 
 
 | Folder | Pages |
 |---|---|
+| `index.html` | Home: announcements and important dates |
 | `volunteer/` | Onboarding, training, schedule |
 | `operations/` | In-person, online, e-file, lookup tools, checklists |
 | `workshops/` | How workshops run, two facilitator guides, 1040 participant guide |
 | `international/` | 1040-NR participant guide |
 | `compliance/` | Quality Site Requirements and Standards of Conduct |
-| `resources/` | Link library and tax figures |
+| `resources/` | Link library and tax figures, site materials, coordinator season prep |
 | `404.html` | Shown when an address is wrong |
 
 ## Yearly update
@@ -60,7 +62,8 @@ Start in October, when the IRS releases new publications.
 7. Update filing thresholds and steps in `workshops/1040-participant.html`.
 8. Search all files for last year's number (for example, 2026) and check each result.
 9. Set the income limits to `confirmed` after UWGB decides them.
-10. Click through every page on a phone and a computer.
+10. Update the edition dates in `resources/site-materials.html` and the tasks in `resources/season-prep.html`, from the new Pub 5683.
+11. Click through every page on a phone and a computer.
 
 In mid-January, read Pub 4491-X for late changes.
 
@@ -70,4 +73,4 @@ Open `index.html` in a browser. No server is needed. To run the check yourself, 
 
 ## Look and branding
 
-Colors, type, and layout follow the UWGB design system. They are set at the top of `assets/hub.css`. `assets/uwgb-logo.png` is official artwork: do not recolor, crop, or redraw it.
+Colors, type, and layout follow the UWGB design system. They are set at the top of `assets/hub.css`. `assets/cfw-logo.png` is official artwork from the Center for Financial Wellness: do not recolor, crop, or redraw it.

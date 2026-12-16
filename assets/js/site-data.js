@@ -7,7 +7,7 @@
 window.SITE = {
   taxYear: 2026,
   season: "2027 filing season",
-  reviewed: "December 15, 2026",
+  reviewed: "December 16, 2026",
 
   contact: {
     email: "vita@uwgb.edu",
@@ -48,14 +48,17 @@ window.SITE = {
     limitFsa:      { label: "UWGB limit for self-filing (AGI)", value: "$95,000", source: "UWGB VITA page. Not yet confirmed for 2027", url: "https://www.uwgb.edu/vita/", checked: "2026-12-15", status: "pending" }
   },
 
-  /* Newest first. */
+  /* Shown on the home page, newest first. Keep it to about four. href is where the title links. */
   announcements: [
+    { title: "Start your certification now", text: "The online courses for 2026 returns are ready. You do not need to wait for the kickoff.", href: "volunteer/training.html" },
     { title: "Use the October 2026 Form 13614-C", text: "Every return needs the current intake form. For 1040-NR returns use Form 13614-NR (October 2026).", href: "compliance/index.html#qsr2" },
     { title: "Pulling last year's data into a return", text: "Choose \"Pull Data to Current Return\" when you start. Do not bring prior-year notes forward. Then enter the taxpayer's newest IP PIN. An old or missing IP PIN causes a reject.", href: "operations/in-person.html#prepare" },
     { title: "Volunteer Tax Alerts", text: "Read each IRS alert within seven business days of release.", href: "https://www.irs.gov/individuals/quality-and-tax-alerts-for-irs-volunteer-programs" }
   ],
 
+  /* Shown at the bottom of the Site materials page. */
   changelog: [
+    { date: "2026-12-16", text: "New left menu with five sections, a simpler home page, and new pages for site materials and coordinator season prep. The program is now called the Schwab Center VITA Program. The civil rights poster (Pub 4053) link now opens the October 2026 edition." },
     { date: "2026-12-15", text: "Hub created. Combines the former VITA Operation Guide, the site operation procedure, and the international student guide. Figures updated for tax year 2026." }
   ]
 };

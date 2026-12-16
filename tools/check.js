@@ -44,6 +44,11 @@ const checkLink = (from, href) => {
 };
 for (const p of pages) for (const m of read(p).replace(/<script>[\s\S]*?<\/script>/g, '').matchAll(/\s(?:href|src)="([^"]+)"/g)) checkLink(p, m[1]);
 for (const a of (SITE && SITE.announcements) || []) checkLink('index.html', a.href);
+for (const e of SCHEDULE || []) if (e.page) checkLink('index.html', e.page);
+/* Every page in the left pane exists, and every page is in the left pane */
+const menu = [...read('assets/js/site.js').split('var NAV = [')[1].split('];')[0].matchAll(/"([\w./-]+\.html)"/g)].map(m => m[1]);
+for (const m of menu) if (!pages.includes(m)) problems.push(`The menu in site.js links to a missing page: ${m}`);
+for (const p of pages) if (p !== '404.html' && !menu.includes(p)) problems.push(`${p} is not in the menu in site.js`);
 
 /* 3. Never public */
 const BANNED = [

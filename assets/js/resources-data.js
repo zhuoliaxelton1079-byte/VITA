@@ -38,9 +38,12 @@ window.RESOURCES = (function () {
     { title: "Pub 5324: Requirements for alternative filing models", topic: "Rules and privacy", rev: "10-2026", url: P + "p5324.pdf", text: "How the 10 requirements apply online and in FSA workshops." },
     { title: "Pub 5450: VITA/TCE Site Operations", topic: "Rules and privacy", rev: "10-2025", url: P + "p5450.pdf", text: "In-person, online, drop-off, and FSA models." },
     { title: "Form 13615: Volunteer Standards of Conduct Agreement", topic: "Rules and privacy", rev: "10-2025", url: P + "f13615.pdf", text: "Sign after passing your tests and before your first shift." },
-    { title: "Pub 4053: Your Civil Rights Are Protected", topic: "Rules and privacy", rev: "8-2012", url: P + "p4053.pdf", text: "Poster for all taxpayers. This PDF is an older file, so the coordinator should confirm the current English/Spanish version." },
+    { title: "Pub 4053: Your Civil Rights Are Protected", topic: "Rules and privacy", rev: "10-2026", url: P + "p4053esp.pdf", text: "Poster for all taxpayers, in English and Spanish. Replaces the 2012 version." },
     { title: "Pub 4836: VITA/TCE Free Tax Preparation Site Information", topic: "Rules and privacy", rev: "", url: P + "p4836en.pdf", text: "The VolTax poster. Display English and Spanish." },
     { title: "Pub 4836 in Spanish", topic: "Rules and privacy", rev: "", url: P + "p4836sp.pdf", text: "Spanish VolTax poster." },
+
+    { title: "Pub 5455: Reporting data breaches", topic: "Rules and privacy", rev: "8-2021", url: P + "p5455.pdf", text: "What to do if taxpayer information is lost, stolen, or exposed." },
+    { title: "Pub 5466: Ten reminders to stay safe", topic: "Rules and privacy", rev: "12-2021", url: P + "p5466.pdf", text: "Safety tips for volunteers and taxpayers at the site." },
 
     /* Tax law */
     { title: "Pub 4012: VITA/TCE Volunteer Resource Guide", topic: "Tax law", rev: "2026 returns", url: P + "p4012.pdf", text: "Your main desk reference: scope chart, decision trees, and software steps. Large file." },
@@ -94,7 +97,9 @@ window.RESOURCES = (function () {
     { title: "Pub 5088: Site Coordinator Training", topic: "Coordinator", rev: "8-2026", url: P + "p5088.pdf", text: "Required each year, with a test." },
     { title: "Form 15272: VITA/TCE Security Plan", topic: "Coordinator", rev: "", url: P + "f15272.pdf", text: "Due by December 31 and before opening." },
     { title: "Form 13206: Volunteer Assistance Summary Report", topic: "Coordinator", rev: "", url: P + "f13206.pdf", text: "Volunteer list for the IRS territory office." },
-    { title: "Form 13715: Volunteer Site Information Sheet", topic: "Coordinator", rev: "", url: P + "f13715.pdf", text: "Site details, hours, and online model." },
+    { title: "Form 13715: Volunteer Site Information Sheet", topic: "Coordinator", rev: "10-2025", url: P + "f13715.pdf", text: "Site details, hours, and online model." },
+    { title: "Form 13533: Partner Sponsor Agreement", topic: "Coordinator", rev: "10-2025", url: P + "f13533.pdf", text: "Agreement between the partner and the IRS, signed in October." },
+    { title: "Pub 5566: Ordering training and site materials", topic: "Coordinator", rev: "", url: P + "p5566.pdf", text: "How to order posters, forms, and training products with Form 2333-V." },
     { title: "Form 6729-D: Site Review Sheet", topic: "Coordinator", rev: "10-2026", url: P + "f6729d.pdf", text: "What an IRS reviewer checks. Useful for a self-check." },
     { title: "Pub 5140: Site and Return Reviews Job Aid", topic: "Coordinator", rev: "10-2026", url: P + "p5140.pdf", text: "How to review your own site." },
     { title: "Pub 6050: SPEC Quality Oversight Reviews", topic: "Coordinator", rev: "10-2026", url: P + "p6050.pdf", text: "What to expect during an IRS visit." },
