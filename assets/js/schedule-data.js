@@ -14,8 +14,10 @@
    Those appear on resources/season-prep.html.
    ============================================================ */
 window.SCHEDULE = [
-  { title: "Volunteer kickoff and training", page: "volunteer/training.html", type: "Training", date: null, when: "Time to be announced", where: "Place to be announced",
-    roles: ["Preparer", "Reviewer", "Facilitator", "Coordinator"], note: "You can start the online courses now.", link: "certification" },
+  { title: "Site kickoff meeting for all volunteers", page: "volunteer/training.html", type: "Training", date: "2027-01-30", when: "Time to be announced", where: "Place to be announced",
+    roles: ["Preparer", "Reviewer", "Facilitator", "Coordinator"], note: "Your signed Form 13615 is due the same day. You can start the online courses now.", link: "certification" },
+  { title: "Form 13615 due", page: "volunteer/index.html", type: "Deadline", date: "2027-01-30", when: "Pass your tests, then send the signed form by January 30", where: "",
+    roles: ["Preparer", "Reviewer", "Facilitator", "Coordinator"], link: "upload" },
 
   { title: "In-person tax prep: Tuesday and Thursday", page: "operations/in-person.html", type: "In-person", date: null, when: "Last listed as 12 to 4 pm. 2027 hours to be confirmed", where: "Wood Hall 118",
     roles: ["Preparer", "Reviewer", "Coordinator"], link: "shiftSignup" },
