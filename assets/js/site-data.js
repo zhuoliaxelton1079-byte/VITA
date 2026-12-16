@@ -21,7 +21,7 @@ window.SITE = {
     certification: { url: "https://linklearncertification.com/", label: "VITA/TCE Central (certification tests)" },
     taxslayer: { url: "https://vita.taxslayerpro.com/ProAvalon/CoreLink/Index?ReturnUrl=%2fProAvalon%2fLogin%2fLogOff", label: "TaxSlayer Production sign-in" },
     practiceLab: { url: "https://vita.taxslayerpro.com/IRSTraining", label: "TaxSlayer Practice Lab" },
-    upload: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdKZSO9o23vMAU7OL7UvO678BtzgZzEq2MzVgqEvGeZKeHW4A/viewform", label: "VITA File Upload Central (Google sign-in needed)" },
+    upload: { url: "https://uwgreenbay.ca1.qualtrics.com/jfe/form/SV_80MxifRqNG4fk2y", label: "Form 13615 upload form" },
     workshopSignup: { url: "https://uwgbcenterfinwell.as.me/schedule/7a6dd545", label: "Taxpayer appointment and workshop booking" },
 
     /* Waiting on the coordinator. Paste the link in place of null once access is restricted. */
