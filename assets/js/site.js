@@ -253,7 +253,8 @@
   if (sched) {
     var drawSched = function () {
       var t = $("f-type").value, r = $("f-role").value;
-      var found = upcoming().filter(function (e) { return (!t || e.type === t) && (!r || e.roles.indexOf(r) > -1); });
+      /* Coordinator-only deadlines show only when the Coordinator role is chosen. */
+      var found = upcoming().filter(function (e) { return (!t || e.type === t) && (r ? e.roles.indexOf(r) > -1 : !coordinatorOnly(e)); });
       sched.innerHTML = found.map(eventRow).join("") || "<li><p>Nothing matches these filters. Choose \"All\" to see everything.</p></li>";
       $("schedule-count").textContent = found.length + (found.length === 1 ? " item" : " items");
     };
