@@ -137,6 +137,7 @@
     return l.url ? '<a class="' + (cls || "") + '" href="' + esc(l.url) + '">' + esc(l.label) + "</a>" : '<span class="muted">' + esc(l.pending) + "</span>";
   }
   document.querySelectorAll("[data-link]").forEach(function (n) { n.innerHTML = linkHtml(n.getAttribute("data-link")); });
+  document.querySelectorAll("[data-contact]").forEach(function (n) { var v = S.contact && S.contact[n.getAttribute("data-contact")]; if (v) n.textContent = v; });
 
   var figs = $("figure-table");
   if (figs) {
@@ -293,11 +294,13 @@
   var router = $("router-form");
   if (router) router.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var f = new FormData(router), status = f.get("status"), scope = f.get("scope"), income = f.get("income"), how = f.get("how");
+    var f = new FormData(router), year = f.get("year"), status = f.get("status"), scope = f.get("scope"), income = f.get("income"), how = f.get("how");
     var out = $("router-answer"), r;
     var L = function (href, text) { return '<a href="' + url(href) + '">' + text + "</a>"; };
-    if (!status || !scope || !income || !how) {
-      r = ["ask", "Answer all four questions", "Each answer can change where the return goes."];
+    if (!year || !status || !scope || !income || !how) {
+      r = ["ask", "Answer all five questions", "Each answer can change where the return goes."];
+    } else if (year === "older") {
+      r = ["stop", "We don't prepare this year", "We prepare prior-year returns for 2023, 2024, and 2025 only. For an earlier year, refer the taxpayer to a tax professional."];
     } else if (status === "other") {
       r = ["stop", "Refer to a tax professional", "Returns for other nonresidents and for dual-status years are outside what our volunteers prepare."];
     } else if (status === "unsure") {
@@ -312,6 +315,10 @@
       r = how === "self"
         ? ["go", "1040-NR self-filing workshop", "Start with the " + L("workshops/1040nr-facilitator.html", "facilitator guide") + " and give the taxpayer the " + L("international/index.html", "participant guide") + "."]
         : ["ask", "Ask for a Foreign Student certified volunteer", "Only volunteers with Foreign Student and Scholar certification may prepare or review Form 1040-NR. If none is on shift, offer the " + L("workshops/1040nr-facilitator.html", "1040-NR workshop") + "."];
+    } else if (year === "prior" && how === "self") {
+      r = ["ask", "A volunteer prepares prior-year returns", "Self-filing workshops are for 2026 returns only. Offer in-person or online tax prep for the 2023, 2024, or 2025 return."];
+    } else if (year === "prior") {
+      r = ["go", "Prior-year return, prepared by a volunteer", "Use the software for that year, and start intake with Form 13614-C. Ask the coordinator how this return will be filed. Then follow the " + L(how === "online" ? "operations/online.html" : "operations/in-person.html", how === "online" ? "online steps" : "in-person steps") + "."];
     } else if (how === "self") {
       r = ["go", "1040 self-filing workshop", "Start with the " + L("workshops/1040-facilitator.html", "facilitator guide") + " and give the taxpayer the " + L("workshops/1040-participant.html", "participant guide") + "."];
     } else if (how === "online") {

@@ -153,23 +153,17 @@ html { scroll-behavior: auto; scroll-padding-top: 96px; }
 .hub .alert-danger { background: var(--accent-light); border-color: var(--accent); color: var(--ink); }
 .block .alert p:last-child { margin-bottom: 0; }
 
-/* ----- Step card: the work on the left, who and when on the right ----- */
-.slip { display: grid; grid-template-columns: 72px minmax(0, 1.5fr) minmax(250px, 1fr); background: #fff; border: 1px solid var(--line); margin-bottom: 20px; }
+/* ----- Step card: number on the left, the work beside it ----- */
+.slip { display: grid; grid-template-columns: 72px minmax(0, 1fr); background: #fff; border: 1px solid var(--line); margin-bottom: 20px; }
 .slip::before { content: attr(data-step); background: var(--brand); color: #fff; font: 700 36px/1 var(--font-display); text-align: center; padding-top: 24px; }
 .slip-do { padding: 22px 30px 20px; }
 .block .slip-do h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.15; }
 .slip-do ul { padding-left: 20px; max-width: 85ch; }
 .slip-do li { margin-bottom: 7px; }
-/* A step with no details panel */
-.slip.plain { grid-template-columns: 72px minmax(0, 1fr); }
-.slip-meta { background: var(--paper); border-left: 5px solid var(--area); padding: 22px 28px; font-size: 16px; line-height: 1.45; }
-.slip-meta dt { font-weight: 700; }
-.slip-meta dd { margin: 0 0 11px; padding-bottom: 10px; border-bottom: 1px solid rgba(35,38,31,.2); }
-.slip-meta dd:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.slip-who { margin: 0 0 12px; max-width: 85ch; font-style: italic; }
 
 .rule { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 8px; border: 1px solid var(--brand); border-radius: 3px; white-space: nowrap; }
 .rule-irs { background: #fff; color: var(--brand); }
-.rule-uwgb { background: var(--brand); color: #fff; }
 .rule-pending { background: #fff; border-style: dashed; border-color: #8a4b00; color: #7a4200; }
 
 /* ----- Home ----- */
@@ -261,9 +255,7 @@ legend + .opt, p + .opt { border-top-width: 1px; margin-top: 8px; }
 }
 @container content (max-width: 760px) {
   .slip { grid-template-columns: 52px minmax(0, 1fr); }
-  .slip::before { grid-row: 1 / span 2; font-size: 28px; padding-top: 20px; }
-  .slip.plain { grid-template-columns: 52px minmax(0, 1fr); }
-  .slip-meta { grid-column: 2; border-left: 0; border-top: 5px solid var(--area); }
+  .slip::before { font-size: 28px; padding-top: 20px; }
   .two-col { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .path { grid-template-columns: minmax(0, 1fr); }
   .block .path li { padding: 0 0 12px; }
@@ -273,7 +265,7 @@ legend + .opt, p + .opt { border-top-width: 1px; margin-top: 8px; }
 }
 @container content (max-width: 620px) {
   .rows > li, .two-col .rows > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .slip-do, .slip-meta { padding: 16px; }
+  .slip-do { padding: 16px; }
   .sheet-top, .sheet > p, .hub .checklist { padding-left: 16px; padding-right: 16px; }
   .site-link { padding: 22px 20px; }
 }

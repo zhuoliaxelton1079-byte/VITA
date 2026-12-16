@@ -12,6 +12,8 @@ window.SITE = {
   contact: {
     email: "vita@uwgb.edu",
     phone: "(920) 465-2719",
+    /* Google Voice number. Only the site coordinator uses it, for every call back to a taxpayer. */
+    callback: "(920) 785-8878",
     place: "Center for Financial Wellness, Wood Hall 118, UW-Green Bay"
   },
 
@@ -50,7 +52,7 @@ window.SITE = {
 
   /* Shown on the home page, newest first. Keep it to about four. href is where the title links. */
   announcements: [
-    { title: "Start your certification now", text: "The online courses for 2026 returns are open now, so there's no need to wait for the kickoff.", href: "volunteer/training.html" },
+    { title: "Kickoff and Form 13615 due January 30", text: "The site kickoff meeting for all volunteers is Saturday, January 30, 2027. Pass your tests and send your signed Form 13615 by that day. The online courses are open now.", href: "volunteer/index.html#agreement" },
     { title: "Use the October 2026 Form 13614-C", text: "Every return needs the current intake form. For 1040-NR returns, use Form 13614-NR (October 2026).", href: "compliance/index.html#qsr2" },
     { title: "Pulling last year's data into a return", text: "Choose \"Pull Data to Current Return\" when you start, but leave last year's notes behind. Then enter the taxpayer's newest IP PIN, because an old or missing one causes a reject.", href: "operations/in-person.html#prepare" },
     { title: "Volunteer Tax Alerts", text: "Read each new IRS alert within seven business days after it comes out.", href: "https://www.irs.gov/individuals/quality-and-tax-alerts-for-irs-volunteer-programs" }
@@ -58,6 +60,7 @@ window.SITE = {
 
   /* Shown at the bottom of the Site materials page. */
   changelog: [
+    { date: "2026-12-16", text: "The site kickoff meeting for all volunteers is January 30, 2027, and Form 13615 is due the same day. Step cards are simpler, and site procedures for e-file, callbacks, prior-year returns, and staffing are updated." },
     { date: "2026-12-16", text: "New left menu with five sections, a simpler home page, and new pages for site materials and coordinator season prep. The program is now called the Schwab Center VITA Program. The civil rights poster (Pub 4053) link now opens the October 2026 edition." },
     { date: "2026-12-15", text: "Hub created. Combines the former VITA Operation Guide, the site operation procedure, and the international student guide. Figures updated for tax year 2026." }
   ]
