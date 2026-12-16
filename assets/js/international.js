@@ -442,7 +442,7 @@ function checkFICAExemption() {
     } else {
       html = `<div style="color:#6b4e00;font-size:15px;font-weight:700;margin-bottom:8px;">May No Longer Be Exempt</div>
       <p style="font-size:15px;">J-1 Research Scholars and Professors are exempt for the first 2 calendar years. You have been in the U.S. for ${years === '6plus' ? '6+' : years} years. You may have become a resident alien under the Substantial Presence Test, making FICA applicable.</p>
-      <p style="font-size:15px;margin-top:8px;"><strong>Action:</strong> Use the Residency Test Tool (Section 2) to determine your current tax residency status. Consult a tax professional if needed.</p>`;
+      <p style="font-size:15px;margin-top:8px;"><strong>Action:</strong> Use the residency tool (Section 2) to determine your current tax residency status. Consult a tax professional if needed.</p>`;
     }
   } else if (visa === 'f1' || visa === 'j1_student' || visa === 'm1') {
     if (!years) return ask('Answer question 2. Any part of a calendar year counts as a full year.');
