@@ -15,7 +15,7 @@
   var NAV = [
     { label: "Home", href: "index.html" },
     { label: "Onboarding", items: [
-      ["volunteer/index.html", "Steps to your first shift"],
+      ["volunteer/index.html", "Steps before your first shift"],
       ["volunteer/training.html", "Training and certification"],
       ["volunteer/schedule.html", "Schedule and sign-up"]
     ] },
@@ -115,12 +115,11 @@
     footer.className = "hub-footer";
     footer.innerHTML = "<div><div><p><strong>Schwab Center for Financial Wellness VITA Program, Volunteer Hub.</strong> This site supports IRS training, but it doesn't replace it. If this site and a current IRS publication ever disagree, follow the IRS publication and let the coordinator know.</p>" +
       "<p>This site doesn't store any volunteer or taxpayer information. Checklist marks stay in your own browser.</p></div>" +
-      '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + '</a>. <a href="' + url("resources/site-materials.html#contact") + '">Who to ask</a></p><p>' + esc(S.contact.place) + "</p><p>Last reviewed " + esc(S.reviewed) + "</p></div></div>";
+      '<div><p>Questions: <a href="mailto:' + S.contact.email + '">' + S.contact.email + '</a>. <a href="' + url("resources/site-materials.html#contact") + '">Who to ask</a></p><p>' + esc(S.contact.place) + "</p></div></div>";
   }
   /* The tax year, at the right of the title band */
   var title = document.querySelector(".page-head > div, .hero");
   if (title && S.taxYear) title.appendChild(el("div", { class: "tax-year" }, "<div>" + S.taxYear + "</div><small>Tax year</small>"));
-  document.querySelectorAll("[data-reviewed]").forEach(function (n) { n.textContent = S.reviewed; });
 
   /* ----- Figures and links kept in site-data.js ----- */
   document.querySelectorAll("[data-fig]").forEach(function (n) {
